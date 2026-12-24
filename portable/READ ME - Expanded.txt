@@ -7,6 +7,7 @@ MolSketch  - chemical drawing (structures, reactions, apparatus, 3D, spectra, or
 StickerLab - the separate science sticker studio: 635 designs, finishes, shapes, text, motion, packs
 
 HOW TO START  (nothing to install - no Node.js, no Python)
+  Easiest: unzip, then double-click "START HERE.html" and click the app you want.
   Windows: unzip the folder first, then double-click "Start MolSketch.bat" or "Start StickerLab.bat".
            It opens in its own window using Microsoft Edge, which every Windows 10/11 PC has.
   Mac:     right-click "Start MolSketch (Mac).command" -> Open (first time only).
