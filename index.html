@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOMolStudio</title>
+<meta name="claude:search" content="Start page for a chemistry app suite by the University of Jordan: MolSketch drawing, Figuring Crystal Studio crystal figures, Molecule Studio 3D, Molecular Studio, Plot Studio and StickerLab stickers, on a dark cover page with a caffeine molecule. Click a card to open an app, or download desktop versions.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;color:#eef2f8;font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip;background:radial-gradient(1100px 600px at 85% -10%,#3b2a7a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0f4c5c 0%,transparent 55%),linear-gradient(160deg,#0b1020 0%,#121a33 55%,#0b1324 100%)}
+html{background:#0b1020}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cv-bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.cv-grid{position:absolute;inset:0;width:100%;height:100%}
+.cv-flask{position:absolute;right:3%;bottom:12%;width:150px;animation:cvfloat 9s ease-in-out infinite}
+@keyframes cvfloat{50%{transform:translateY(14px) rotate(4deg)}}
+.cv-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:46px 28px 30px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+.cv-top{display:flex;gap:8px;flex-wrap:wrap}
+.cv-badge{font-size:12px;letter-spacing:.3px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.cv-badge.ghost{background:transparent;color:#aab4c8}
+.cv-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center}
+.cv-title{font-size:clamp(40px,7.2vw,88px);font-weight:800;letter-spacing:-.5px;line-height:.95;margin:18px 0 14px;position:relative;display:inline-block;white-space:nowrap}
+.cv-title .jo{background:linear-gradient(180deg,#000 0 46%,#fff 46% 70%,#007a3d 70% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.018em rgba(255,255,255,.55)}
+.cv-title .jo-tri{background:#ce1126;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.018em rgba(255,255,255,.55);margin-right:.02em}
+.cv-title .jo-o{position:relative;display:inline-block}
+.cv-title .jo-in{position:absolute;left:50%;top:var(--oy,50%);width:.42em;height:.42em;transform:translate(-50%,-50%);line-height:0}
+.jo-star{width:100%;height:100%;fill:#fff;stroke:#ce1126;stroke-width:4;filter:drop-shadow(0 0 5px rgba(206,17,38,.95));animation:jostar 6s ease-in-out infinite}
+@keyframes jostar{50%{transform:rotate(25.7deg)}}
+.cv-amp[hidden]{display:none}
+.cv-amp{display:block;font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:-.5px;color:#c9b8ff;margin:-4px 0 12px}
+.cv-sub{font-size:clamp(16px,2vw,20px);color:#c4cde0;max-width:640px;margin:0}
+.cv-molart{width:100%;height:260px}
+@media (max-width:860px){.cv-hero{grid-template-columns:1fr}.cv-molart{height:190px}.cv-flask{opacity:.35}}
+</style>
+<div class="cv-bg" aria-hidden="true"><svg class="cv-grid" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><pattern id="cvg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs><rect width="1200" height="800" fill="url(#cvg)"/></svg>
+<svg class="cv-flask" viewBox="0 0 120 170"><g fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-linejoin="round"><path d="M48 6V60L14 140Q10 156 26 156H94Q110 156 106 140L72 60V6M42 6H78"/><path d="M28 120H92" stroke-dasharray="6 6"/></g><path d="M22 128H98L104 142Q106 152 94 152H26Q14 152 16 142Z" fill="rgba(124,196,255,.18)"/></svg></div>
+<div class="cv-wrap">
+  <div class="cv-top"><span class="cv-badge">The University of Jordan · Department of Chemistry</span><span class="cv-badge ghost">v2.1 · 2026</span></div>
+  <div class="cv-hero"><div><h1 class="cv-title" aria-label="JOMolStudio"><span class="jo jo-tri">J</span><span class="jo jo-o">O<span class="jo-in"><svg class="jo-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 59.5,30.2 89.1,18.8 71.4,45.1 98.7,61.1 67.2,63.7 71.7,95.0 50.0,72.0 28.3,95.0 32.8,63.7 1.3,61.1 28.6,45.1 10.9,18.8 40.5,30.2"/></svg></span></span><span class="jo">MolStudio</span></h1>
+    <span class="cv-amp">Chemistry Suite · 6 apps</span>
+    <p class="cv-sub">Draw structures, make crystal-structure figures, render molecules in 3D and turn chemistry into stickers. Every app runs in the browser.</p></div>
+    <svg class="cv-molart" viewBox="-96 -82 222 164" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="-40.0" y1="0.0" x2="-24.5" y2="-26.8" stroke="#c9b8ff"/><line x1="-11.0" y1="-34.6" x2="20.0" y2="-34.6" stroke="#7cc4ff"/><line x1="20.0" y1="-34.6" x2="40.0" y2="0.0" stroke="#7cc4ff"/><line x1="40.0" y1="0.0" x2="20.0" y2="34.6" stroke="#7cc4ff"/><line x1="42.7" y1="7.3" x2="27.7" y2="33.3" stroke="#4cc38a"/><line x1="20.0" y1="34.6" x2="-11.0" y2="34.6" stroke="#7cc4ff"/><line x1="-24.5" y1="26.8" x2="-40.0" y2="0.0" stroke="#c9b8ff"/><line x1="40.0" y1="0.0" x2="70.3" y2="6.4" stroke="#7cc4ff"/><line x1="80.1" y1="17.3" x2="83.3" y2="48.1" stroke="#7cc4ff"/><line x1="83.3" y1="48.1" x2="55.0" y2="60.7" stroke="#7cc4ff"/><line x1="76.3" y1="44.6" x2="57.1" y2="53.2" stroke="#4cc38a"/><line x1="40.7" y1="57.7" x2="20.0" y2="34.6" stroke="#7cc4ff"/><line x1="-40.0" y1="0.0" x2="-64.0" y2="0.0" stroke="#7cc4ff"/><line x1="-45.0" y1="-6.0" x2="-59.0" y2="-6.0" stroke="#4cc38a"/><line x1="20.0" y1="-34.6" x2="32.0" y2="-55.4" stroke="#7cc4ff"/><line x1="27.7" y1="-36.0" x2="34.7" y2="-48.1" stroke="#4cc38a"/><line x1="-24.5" y1="-42.4" x2="-29.0" y2="-50.2" stroke="#4cc38a"/><line x1="-24.5" y1="42.4" x2="-29.0" y2="50.2" stroke="#4cc38a"/><line x1="85.8" y1="2.3" x2="91.0" y2="-2.4" stroke="#4cc38a"/></g><g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="-20.0" y="40.1" fill="#7cc4ff">N</text><text x="79.1" y="13.8" fill="#7cc4ff">N</text><text x="46.8" y="69.9" fill="#7cc4ff">N</text><text x="-20.0" y="-29.1" fill="#7cc4ff">N</text><text x="-74.0" y="5.5" fill="#ff7b7b">O</text><text x="37.0" y="-58.6" fill="#ff7b7b">O</text><text x="-37.0" y="-58.6" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text><text x="-37.0" y="69.6" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text><text x="104.4" y="-8.9" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text></g></svg></div>
+
+<style>
+.cv-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:6px}
+.cv-app{text-decoration:none;color:#eef2f8;padding:22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;transition:transform .2s,border-color .2s,background .2s;opacity:0;animation:cvup .6s ease-out forwards}
+.cv-app:nth-child(2){animation-delay:.1s}.cv-app:nth-child(3){animation-delay:.2s}.cv-app:nth-child(4){animation-delay:.3s}.cv-app:nth-child(5){animation-delay:.4s}
+@keyframes cvup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cv-app:hover,.cv-app:focus-visible{transform:translateY(-3px);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cv-app:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cv-app[hidden]{display:none}
+.cv-app i{grid-row:span 3;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.cv-app i svg{width:30px;height:30px}
+.cv-app b{font-size:24px;color:var(--c);letter-spacing:-.3px}
+.cv-app span{font-size:14px;color:#aab4c8}
+.cv-app .cv-btn{justify-self:start;margin-top:10px;font-weight:700;font-size:16px;color:#0b1020;background:linear-gradient(90deg,var(--c),var(--c2));padding:12px 22px;border-radius:10px;box-shadow:0 8px 30px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .2s}
+.cv-app:hover .cv-btn{transform:translateX(3px)}
+</style>
+  <section class="cv-apps">
+    <a class="cv-app" href="molsketch/" style="--c:#7cc4ff;--c2:#b48cf0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><path d="M12 3v4M19 15l3 2"/></svg></i><b>MolSketch</b><span>Draw structures, reactions and lab apparatus, with 3D, spectra, orbitals and MO diagrams. Includes a sticker tool with 10,000 chemistry stickers in 13 languages.</span><span class="cv-btn">Enter MolSketch →</span></a>
+    <a class="cv-app" href="figuring-crystal-studio/" style="--c:#4cc38a;--c2:#7cc4ff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></i><b>Figuring Crystal Studio</b><span>Beautiful crystal structures from CIF, SHELX, MOL, PDB or ChemDraw files: CrystalMaker-style models, Mercury-grade packing, H-bonds, π···π, voids and powder XRD, 54 creative themes and a graphical-abstract composer.</span><span class="cv-btn">Enter Figuring Crystal Studio →</span></a>
+    <a class="cv-app" href="molecule-studio/" style="--c:#f59a5b;--c2:#f472b6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M7 7l3 3M17 7l-3 3M12 15v3"/></svg></i><b>Molecule Studio</b><span>Cinematic 3D molecules. Open XYZ, CIF, PDB, MOL or cube files, or type a name, then use the model builder, styles, themes, a morpher, analysis, POV-Ray renders and showcase movies.</span><span class="cv-btn">Enter Molecule Studio →</span></a>
+    <a class="cv-app" href="molecular-studio/" style="--c:#5eead4;--c2:#7cc4ff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 14l3-4 3 3 2-2 3 3"/></svg></i><b>Molecular Studio</b><span>Simple and quick: turn a picture of a structure, a name or a SMILES into a working model with formula, weight, logP and polar surface, in 2D and 3D. Save it to your tray and reuse it.</span><span class="cv-btn">Enter Molecular Studio →</span></a>
+    <a class="cv-app" href="plot-studio/" style="--c:#fbbf24;--c2:#f59a5b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="7" cy="15" r="1" fill="currentColor"/><circle cx="11" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></svg></i><b>Plot Studio</b><span>Origin-style data analysis and graphing: Sheets, Lab fitting, Notebook, Studio figures, Math and a calculator on one shared project. Opens Origin .opj/.opju, Excel, CSV and HDF5 files.</span><span class="cv-btn">Enter Plot Studio →</span></a>
+    <a class="cv-app" href="stickerlab/" style="--c:#b48cf0;--c2:#f472b6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v10a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M8 13q4 4 8 0"/></svg></i><b>StickerLab</b><span>A science sticker studio with 635 designs. Add die-cut, holo and neon finishes, shapes, text and motion, then export sticker packs.</span><span class="cv-btn">Enter StickerLab →</span></a>
+  </section>
+
+<style>
+.cv-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.cv-more a,.cv-more div{text-decoration:none;color:#eef2f8;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.cv-more a:hover{border-color:var(--c)}
+.cv-more i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.cv-more i svg{width:20px;height:20px}
+.cv-more b{display:block;font-size:15px;color:var(--c)}
+.cv-more span{font-size:13px;color:#aab4c8}
+.cv-credit{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;font-size:13px;color:#aab4c8}
+.cv-credit b{color:#eef2f8;font-size:15px}
+</style>
+  <section class="cv-more">
+    <a href="https://github.com/maldamen/molsketch/releases" style="--c:#4cc38a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></i><div style="all:unset"><b>Desktop apps</b><span>Windows .exe, Mac .dmg and Linux versions are on the Releases page.</span></div></a>
+    <div style="--c:#f59a5b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><div style="all:unset"><b>Bookmark this page</b><span>Your work is saved in this browser. To move it to another computer, use each app’s Save or Export.</span></div></div>
+    <a href="https://github.com/maldamen/molsketch" style="--c:#f472b6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></i><div style="all:unset"><b>Source on GitHub</b><span>github.com/maldamen/molsketch</span></div></a>
+  </section>
+  <footer class="cv-credit"><b>Prof. Dr. Murad A. AlDamen</b><span>Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan</span></footer>
+</div>
+</body>
+</html>
