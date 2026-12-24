@@ -1,70 +1,77 @@
-# MolSketch & StickerLab
+# MolSketch Chemistry Suite
 
 **Author:** Prof. Dr. Murad A. AlDamen, Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan
 
-There are two separate apps:
+Five chemistry apps that run in the browser. Each one is a single HTML file, so nothing needs to be installed.
 
 | App | What it does |
 |---|---|
-| **MolSketch** | Chemical drawing: structures, reactions, apparatus, Schlenk line, 3D, spectra, orbitals, MO diagrams. It has a **simple sticker tool**: 10,000 stickers in 13 languages, your own text stickers, and molecule stickers. |
-| **StickerLab** | Separate science sticker studio: 635 designs, die-cut/holo/neon finishes, shapes, text, motion and sticker packs. |
+| **MolSketch** | Chemical drawing: structures, reactions, apparatus, Schlenk line, 3D, spectra, orbitals and MO diagrams. Includes a simple sticker tool with 10,000 stickers in 13 languages. |
+| **CIF Figure Studio** | Publication crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing, symmetry elements, powder XRD, morphology and POV-Ray. |
+| **Molecule Studio** | Cinematic 3D molecules from XYZ, CIF, PDB, MOL or cube files, with a model builder, styles, themes, a morpher, analysis and showcase movies. |
+| **Figuring Crystal Studio** | A simple, quick tool: turns a picture of a structure, a name or a SMILES into a model with its properties, in 2D and 3D. *(formerly Molecular Studio)* |
+| **StickerLab** | A science sticker studio with 635 designs, holo and neon finishes, shapes, text, motion and sticker packs. |
 
-They come in two versions:
+The suite comes in two versions:
 
-| Version | Contents | Size |
-|---|---|---|
-| **Compact** | MolSketch only | ≈ 0.3 MB |
-| **Expanded** | MolSketch + StickerLab (two separate apps) | ≈ 12 MB |
+| Version | Contents |
+|---|---|
+| **Compact** | MolSketch only (≈ 0.3 MB) |
+| **Expanded** | all five apps, with a **START HERE** page to choose between them (≈ 17 MB) |
 
 ---
 
 ## Route A — no install at all (easiest)
 
-Download **MolSketch-Compact** or **MolSketch-Expanded** (from the Releases page or from Actions → Artifacts) and unzip it.
+Download **MolSketch-Compact** or **MolSketch-Expanded** (from *Releases*, or *Actions → latest run → Artifacts*) and unzip it.
 
-- **Any computer:** double-click **`START HERE.html`** and click **Open MolSketch** or **Open StickerLab**.
+- **Any computer:** double-click **`START HERE.html`** and click the app you want.
+- **Windows:** double-click **`Start <app>.bat`**, or **`Start (all apps).bat`**. The app opens in its own window using Microsoft Edge, which every Windows 10/11 PC has. **You need no Node.js and no Python.**
+- **Mac:** the first time, right-click **`Start <app> - Mac.command`** → *Open*.
 
-- **Windows:** double-click **`Start MolSketch.bat`** (or **`Start StickerLab.bat`**). It opens in its own window using Microsoft Edge, which every Windows 10/11 PC already has. You need **no Node.js and no Python**.
-- **Mac:** the first time, right-click **`Start MolSketch (Mac).command`** → *Open*.
+## Route B — real desktop apps, built in the cloud
 
-## Route B — real .exe / .dmg apps, built in the cloud
+Go to **Actions → Build MolSketch apps → Run workflow**. About 8 minutes later, open the run and download from *Artifacts*:
+- **Apps-Windows** contains `MolSketch` (Compact) and `MolSketch Chemistry Suite` (Expanded), each as a `-portable.exe` (runs without installing) and a `-setup.exe` (installer).
+  - The Suite opens on the start page. Use **Go → Start page** (Ctrl+Shift+H) or **Back** (Alt+←) to switch apps.
+- **Apps-macOS** contains `.dmg` files, and **Apps-Linux** contains `.AppImage` files.
+- **MolSketch-Compact** and **MolSketch-Expanded** are the no-install packages from Route A.
 
-1. Upload this folder to a GitHub repository and keep the `.github` folder. *Tip:* on a Mac the `.github` folder is hidden, so GitHub Desktop is the easiest way to upload.
-2. Go to **Actions → Build MolSketch apps → Run workflow**.
-3. About 8 minutes later, open the run and download from *Artifacts*:
-   - **MolSketch-Compact** and **MolSketch-Expanded**: the no-install packages from Route A
-   - **Apps-Windows**: `MolSketch-1.0.0-portable.exe`, `MolSketch-1.0.0-setup.exe`, `StickerLab-1.0.0-portable.exe`, `StickerLab-1.0.0-setup.exe`
-   - **Apps-macOS**: `.dmg` files. **Apps-Linux**: `.AppImage` files.
-
-For a permanent download page, create a release with a tag such as `v1.0.0` (Releases → *Draft a new release*). The workflow attaches everything to it.
+For a permanent download page, go to *Releases → Draft a new release* and create a tag such as `v1.0.0`. The workflow attaches everything to that release.
 
 ## Route C — build the .exe on your own Windows PC
 
-Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If Node.js is missing, the script downloads a private portable copy into a `.tools` folder (about 30 MB) and uses it only for this build. The `.exe` files appear in `dist`.
+Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If it's missing, the script downloads a private portable copy into `.tools` (about 30 MB) and uses it only for this build. The finished `.exe` files are in `dist`.
 
-## Route D — as websites (GitHub Pages)
+## Route D — as a website (GitHub Pages)
 
-In **Settings → Pages → Source**, choose **GitHub Actions**, then run **Actions → Publish web version**. The site goes online with a start page that has a big button for each app:
+Go to **Settings → Pages → Source** and choose **GitHub Actions**, then run **Actions → Publish web version**. The site will be at:
 - Start page: `https://maldamen.github.io/molsketch/`
-- MolSketch: `https://maldamen.github.io/molsketch/molsketch/`
-- StickerLab: `https://maldamen.github.io/molsketch/stickerlab/`
+- each app at `…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/` and `…/stickerlab/`
 
 ---
 
 ## Things that will happen
 
-- **"Windows protected your PC".** This is expected, because the programs are not code-signed. Click *More info* → *Run anyway*.
-- **Offline use.** Everything works offline. Only the PubChem/ChemSpider links, the NMR Suite link and the web fonts need internet.
-- **Where your work is kept.** Saved work lives in that app window's storage on this computer. Use *File → Save* in MolSketch, or *Save project* in StickerLab, to keep a copy you can move.
+- **"Windows protected your PC".** The programs are not code-signed. Click *More info* → *Run anyway*.
+- **Offline.** MolSketch and StickerLab work completely offline. CIF Figure Studio, Molecule Studio and Figuring Crystal Studio load some 3D or chemistry libraries from the internet the first time they open.
+- **Saving your work.** Work is kept in the app window's storage on that computer. Use each app's Save or Export to keep a copy you can move to another computer.
+
+## Adding or updating an app
+
+1. Put the app's single HTML file at `apps/<id>/index.html`.
+2. Add an entry to `portable/apps.json` with its id, name, description, colours and icon. Set `"compact": true` to include it in the Compact version as well.
+3. Push the change. The start page, packages, desktop apps and website are rebuilt from these two places.
 
 ## Folder contents
 
 | Path | What it is |
 |---|---|
-| `apps/molsketch/index.html` | MolSketch (the whole program in one file) |
-| `apps/stickerlab/index.html` | StickerLab (the whole program in one file) |
-| `portable/` | the **START HERE** page (`portal.template.html`, `make_portal.py`), the no-install launchers (`.bat`, `.command`) and READ ME files for Compact and Expanded |
-| `main.js`, `package.json`, `builder-*.json` | desktop wrapper (Electron) and build settings for each app |
+| `apps/<id>/index.html` | the apps, one file each |
+| `portable/apps.json` | the list of apps shown on the start page and included in each version |
+| `portable/make_package.js` | builds the Compact and Expanded folders, the website and the start page |
+| `portable/portal.template.html` | the START HERE page design (MolSketch cover style) |
+| `main.js`, `package.json`, `builder-compact.json`, `builder-suite.json` | desktop wrapper (Electron) and its build settings |
 | `build/icon.*` | app icon |
 | `.github/workflows/` | cloud builds and GitHub Pages |
 | `BUILD_WINDOWS.bat` | local Windows build (fetches its own Node.js) |

@@ -24,7 +24,7 @@
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
-    "artifactName": "StickerLab-${version}-setup.exe"
+    "artifactName": "MolSketch-Chemistry-Suite-${version}-setup.exe"
   },
   "mac": {
     "target": [
@@ -32,7 +32,7 @@
     ],
     "icon": "build/icon.png",
     "category": "public.app-category.education",
-    "artifactName": "StickerLab-${version}.${ext}"
+    "artifactName": "MolSketch-Chemistry-Suite-${version}.${ext}"
   },
   "linux": {
     "target": [
@@ -40,20 +40,20 @@
     ],
     "icon": "build/icon.png",
     "category": "Education",
-    "artifactName": "StickerLab-${version}.${ext}"
+    "artifactName": "MolSketch-Chemistry-Suite-${version}.${ext}"
   },
   "copyright": "Prof. Dr. Murad A. AlDamen, The University of Jordan",
-  "appId": "jo.edu.ju.stickerlab",
-  "productName": "StickerLab",
+  "appId": "jo.edu.ju.molsketch.suite",
+  "productName": "MolSketch Chemistry Suite",
   "files": [
     "main.js",
     "build/icon.png",
     {
-      "from": "apps/stickerlab",
+      "from": "build-app/suite",
       "to": "app"
     }
   ],
   "portable": {
-    "artifactName": "StickerLab-${version}-portable.exe"
+    "artifactName": "MolSketch-Chemistry-Suite-${version}-portable.exe"
   }
 }

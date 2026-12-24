@@ -1,30 +1,42 @@
-// Desktop shell for MolSketch and StickerLab: opens the web app (app/index.html) in its own window.
-// Each build copies one app (apps/molsketch or apps/stickerlab) into app/.
+// Desktop shell for MolSketch (Compact) and MolSketch Chemistry Suite (Expanded).
+// Each build copies a prepared folder (build-app/compact or build-app/suite) into app/.
+// In the Suite, app/START HERE.html is the start page; each app lives in its own subfolder.
 const { app, BrowserWindow, shell, Menu } = require('electron');
-const path = require('path');
+const path = require('path'), fs = require('fs');
+
+function startFile() {
+  for (const base of [path.join(__dirname, 'app'), path.join(__dirname, 'build-app', 'suite')]) {
+    for (const f of ['START HERE.html', path.join('molsketch', 'index.html')]) {
+      const p = path.join(base, f); if (fs.existsSync(p)) return p;
+    }
+  }
+  return path.join(__dirname, 'apps', 'molsketch', 'index.html');
+}
+let win;
+function goHome() { if (win) win.loadFile(startFile()); }
+function goBack() { if (!win) return; const h = win.webContents.navigationHistory; if (h && h.canGoBack()) h.goBack(); else goHome(); }
 
 function createWindow() {
-  const win = new BrowserWindow({
-    width: 1500, height: 950, minWidth: 900, minHeight: 600,
-    title: app.getName(),
-    icon: path.join(__dirname, 'build', 'icon.png'),
-    backgroundColor: '#ffffff',
+  win = new BrowserWindow({
+    width: 1500, height: 950, minWidth: 900, minHeight: 600, title: app.getName(),
+    icon: path.join(__dirname, 'build', 'icon.png'), backgroundColor: '#0b1020',
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
-  const fs = require('fs');
-  const built = path.join(__dirname, 'app', 'index.html');          // inside a packaged build
-  const dev = path.join(__dirname, 'apps', process.env.APP || 'molsketch', 'index.html'); // npm start
-  win.loadFile(fs.existsSync(built) ? built : dev);
-  // Links to PubChem, ChemSpider, the NMR Suite etc. open in the normal browser
+  win.loadFile(startFile());
+  // web links (PubChem, ChemSpider, GitHub...) open in the normal browser; the apps open inside this window
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } });
-  // Downloads (PNG, SVG, MOL, CDXML, project files) get a normal "Save as" dialog
   win.webContents.session.on('will-download', item => item.setSaveDialogOptions({ title: 'Save from ' + app.getName() }));
 }
 
+const suite = fs.existsSync(path.join(__dirname, 'app', 'START HERE.html')) || !fs.existsSync(path.join(__dirname, 'app'));
 Menu.setApplicationMenu(Menu.buildFromTemplate([
   ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
   { role: 'fileMenu' }, { role: 'editMenu' },
+  ...(suite ? [{ label: 'Go', submenu: [
+    { label: 'Start page (all apps)', accelerator: 'CmdOrCtrl+Shift+H', click: goHome },
+    { label: 'Back', accelerator: 'Alt+Left', click: goBack }
+  ] }] : []),
   { label: 'View', submenu: [{ role: 'reload' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'togglefullscreen' }, { role: 'toggleDevTools' }] },
   { role: 'windowMenu' }
 ]));

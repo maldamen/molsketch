@@ -2,18 +2,19 @@
   "name": "molsketch",
   "productName": "MolSketch",
   "version": "1.0.0",
-  "description": "MolSketch chemical drawing app and the separate StickerLab sticker studio - Prof. Dr. Murad A. AlDamen, The University of Jordan",
+  "description": "MolSketch Chemistry Suite: MolSketch, CIF Figure Studio, Molecule Studio, Figuring Crystal Studio and StickerLab - Prof. Dr. Murad A. AlDamen, The University of Jordan",
   "author": "Prof. Dr. Murad A. AlDamen",
   "license": "UNLICENSED",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win --config builder-molsketch.json && electron-builder --win --config builder-stickerlab.json",
-    "dist:mac": "electron-builder --mac --config builder-molsketch.json && electron-builder --mac --config builder-stickerlab.json",
-    "dist:linux": "electron-builder --linux --config builder-molsketch.json && electron-builder --linux --config builder-stickerlab.json"
+    "prepare-apps": "node portable/make_package.js compact build-app/compact package && node portable/make_package.js expanded build-app/suite package",
+    "start": "node portable/make_package.js expanded build-app/suite package && electron .",
+    "dist:win": "node portable/make_package.js compact build-app/compact package && node portable/make_package.js expanded build-app/suite package && electron-builder --win --config builder-compact.json && electron-builder --win --config builder-suite.json",
+    "dist:mac": "node portable/make_package.js compact build-app/compact package && node portable/make_package.js expanded build-app/suite package && electron-builder --mac --config builder-compact.json && electron-builder --mac --config builder-suite.json",
+    "dist:linux": "node portable/make_package.js compact build-app/compact package && node portable/make_package.js expanded build-app/suite package && electron-builder --linux --config builder-compact.json && electron-builder --linux --config builder-suite.json"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
+    "electron": "33.4.11",
     "electron-builder": "^25.1.8"
   }
 }

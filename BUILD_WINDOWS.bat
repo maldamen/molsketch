@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title Building MolSketch and StickerLab for Windows
+title Building MolSketch and the Chemistry Suite for Windows
 cd /d "%~dp0"
 echo.
 echo ============================================================
-echo   MolSketch + StickerLab - Windows build
+echo   MolSketch Chemistry Suite - Windows build
 echo   Prof. Dr. Murad A. AlDamen, The University of Jordan
 echo ============================================================
 echo.
@@ -42,16 +42,14 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-echo [2/3] Building MolSketch.exe and StickerLab.exe ...
+echo [2/3] Building MolSketch.exe and MolSketch Chemistry Suite.exe ...
 set CSC_IDENTITY_AUTO_DISCOVERY=false
-call npx electron-builder --win --config builder-molsketch.json
-if errorlevel 1 goto failed
-call npx electron-builder --win --config builder-stickerlab.json
+call npm run dist:win
 if errorlevel 1 goto failed
 echo.
 echo [3/3] Done. In the dist folder:
-echo   MolSketch-1.0.0-portable.exe   and  MolSketch-1.0.0-setup.exe
-echo   StickerLab-1.0.0-portable.exe  and  StickerLab-1.0.0-setup.exe
+echo   MolSketch-1.0.0-portable.exe                  and  MolSketch-1.0.0-setup.exe                  (Compact)
+echo   MolSketch-Chemistry-Suite-1.0.0-portable.exe  and  MolSketch-Chemistry-Suite-1.0.0-setup.exe  (all 5 apps)
 echo   (portable = runs without installing; setup = installer with Start-menu shortcut)
 echo.
 explorer dist

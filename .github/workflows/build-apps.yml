@@ -6,11 +6,12 @@
 #
 #   No-install packages (just unzip and double-click; work on any PC):
 #     MolSketch-Compact   -> MolSketch only (about 0.3 MB)
-#     MolSketch-Expanded  -> MolSketch + the separate StickerLab app
+#     MolSketch-Expanded  -> Chemistry Suite: MolSketch, CIF Figure Studio, Molecule Studio,
+#                            Figuring Crystal Studio and StickerLab, with a START HERE page
 #
 #   Desktop apps (.exe for Windows, .dmg for Mac, .AppImage for Linux):
 #     Apps-Windows / Apps-macOS / Apps-Linux
-#     each holds MolSketch and StickerLab as two separate programs
+#     each holds "MolSketch" (Compact) and "MolSketch Chemistry Suite" (Expanded)
 #
 # Pushing a tag such as v1.0.1 also attaches everything to a GitHub Release.
 # ======================================================================
@@ -30,20 +31,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Assemble Compact and Expanded folders
         run: |
-          set -e
-          for ED in Compact Expanded; do
-            D="out/MolSketch-$ED"; mkdir -p "$D/MolSketch"
-            cp apps/molsketch/index.html "$D/MolSketch/"
-            cp "portable/Start MolSketch.bat" "portable/Start MolSketch (Mac).command" "$D/"
-            cp "portable/READ ME - $ED.txt" "$D/READ ME.txt"
-            python3 portable/make_portal.py MolSketch/index.html StickerLab/index.html "${ED,,}" "$D/START HERE.html"
-          done
-          D=out/MolSketch-Expanded; mkdir -p "$D/StickerLab"
-          cp apps/stickerlab/index.html "$D/StickerLab/"
-          cp "portable/Start StickerLab.bat" "portable/Start StickerLab (Mac).command" "$D/"
-          chmod +x out/*/*.command
+          node portable/make_package.js compact out/MolSketch-Compact package
+          node portable/make_package.js expanded out/MolSketch-Expanded package
           cd out && zip -qr MolSketch-Compact.zip MolSketch-Compact && zip -qr MolSketch-Expanded.zip MolSketch-Expanded
       - uses: actions/upload-artifact@v4
         with: { name: MolSketch-Compact, path: out/MolSketch-Compact }
@@ -78,7 +72,7 @@ jobs:
           node-version: 20
       - name: Install
         run: npm install
-      - name: Build MolSketch and StickerLab
+      - name: Build MolSketch and the Chemistry Suite
         run: ${{ matrix.cmd }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"

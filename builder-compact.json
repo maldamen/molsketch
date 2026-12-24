@@ -49,7 +49,7 @@
     "main.js",
     "build/icon.png",
     {
-      "from": "apps/molsketch",
+      "from": "build-app/compact",
       "to": "app"
     }
   ],

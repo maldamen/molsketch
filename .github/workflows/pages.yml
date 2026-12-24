@@ -1,7 +1,10 @@
 # Puts both apps online:
-#   Start page -> https://<username>.github.io/<repo>/
-#   MolSketch  -> https://<username>.github.io/<repo>/molsketch/
-#   StickerLab -> https://<username>.github.io/<repo>/stickerlab/
+#   Start page              -> https://<username>.github.io/<repo>/
+#   MolSketch               -> .../molsketch/
+#   CIF Figure Studio       -> .../cif-studio/
+#   Molecule Studio         -> .../molecule-studio/
+#   Figuring Crystal Studio -> .../figuring-crystal-studio/
+#   StickerLab              -> .../stickerlab/
 # One-time setup: Settings -> Pages -> Source: "GitHub Actions".
 name: Publish web version
 
@@ -28,12 +31,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Assemble site
-        run: |
-          mkdir -p site/molsketch site/stickerlab
-          cp apps/molsketch/index.html site/molsketch/
-          cp apps/stickerlab/index.html site/stickerlab/
-          python3 portable/make_portal.py molsketch/ stickerlab/ expanded site/index.html
+        run: node portable/make_package.js expanded site site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
