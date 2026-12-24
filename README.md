@@ -22,6 +22,8 @@ They come in two versions:
 
 Download **MolSketch-Compact** or **MolSketch-Expanded** (from the Releases page or from Actions → Artifacts) and unzip it.
 
+- **Any computer:** double-click **`START HERE.html`** and click **Open MolSketch** or **Open StickerLab**.
+
 - **Windows:** double-click **`Start MolSketch.bat`** (or **`Start StickerLab.bat`**). It opens in its own window using Microsoft Edge, which every Windows 10/11 PC already has. You need **no Node.js and no Python**.
 - **Mac:** the first time, right-click **`Start MolSketch (Mac).command`** → *Open*.
 
@@ -42,9 +44,10 @@ Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If 
 
 ## Route D — as websites (GitHub Pages)
 
-In **Settings → Pages → Source**, choose **GitHub Actions**, then run **Actions → Publish web version**. The apps go online at:
-- MolSketch: `https://<username>.github.io/<repo>/`
-- StickerLab: `https://<username>.github.io/<repo>/stickerlab/`
+In **Settings → Pages → Source**, choose **GitHub Actions**, then run **Actions → Publish web version**. The site goes online with a start page that has a big button for each app:
+- Start page: `https://maldamen.github.io/molsketch/`
+- MolSketch: `https://maldamen.github.io/molsketch/molsketch/`
+- StickerLab: `https://maldamen.github.io/molsketch/stickerlab/`
 
 ---
 
@@ -60,7 +63,7 @@ In **Settings → Pages → Source**, choose **GitHub Actions**, then run **Acti
 |---|---|
 | `apps/molsketch/index.html` | MolSketch (the whole program in one file) |
 | `apps/stickerlab/index.html` | StickerLab (the whole program in one file) |
-| `portable/` | the no-install launchers (`.bat`, `.command`) and READ ME files for Compact and Expanded |
+| `portable/` | the **START HERE** page (`portal.template.html`, `make_portal.py`), the no-install launchers (`.bat`, `.command`) and READ ME files for Compact and Expanded |
 | `main.js`, `package.json`, `builder-*.json` | desktop wrapper (Electron) and build settings for each app |
 | `build/icon.*` | app icon |
 | `.github/workflows/` | cloud builds and GitHub Pages |

@@ -38,6 +38,7 @@ jobs:
             cp apps/molsketch/index.html "$D/MolSketch/"
             cp "portable/Start MolSketch.bat" "portable/Start MolSketch (Mac).command" "$D/"
             cp "portable/READ ME - $ED.txt" "$D/READ ME.txt"
+            python3 portable/make_portal.py MolSketch/index.html StickerLab/index.html "${ED,,}" "$D/START HERE.html"
           done
           D=out/MolSketch-Expanded; mkdir -p "$D/StickerLab"
           cp apps/stickerlab/index.html "$D/StickerLab/"

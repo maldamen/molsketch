@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolSketch &amp; StickerLab</title>
+<meta name="claude:search" content="Start page for MolSketch, a chemical drawing app, and StickerLab, a science sticker studio. Click a big button to open either app in the browser, or download the Windows, Mac and Linux versions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f172a,#e2e8f0);--soft:light-dark(#475569,#94a3b8);--teal:#0f766e;--teal2:light-dark(#ccfbf1,#134e4a);--violet:#7047f6;--violet2:light-dark(#ede9fe,#2e1f6b);--line:light-dark(#e2e8f0,#1e293b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Red Hat Display',system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff;padding:34px 0 120px}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+header p{margin:10px 0 0;font-size:17px;max-width:640px;opacity:.92}
+.credit{font-size:14px;opacity:.85;text-align:right}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>Draw chemistry.<br>Make it stick.</h1><div class="credit">Prof. Dr. Murad A. AlDamen<br>Department of Chemistry · The University of Jordan</div></div>
+  <p>Two apps that run in your browser. Click one to open it. Nothing to install, and it works offline.</p>
+</div></header>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:-92px}
+.app{display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -22px rgba(15,23,42,.45);transition:transform .15s,box-shadow .15s}
+.app:hover,.app:focus-visible{transform:translateY(-3px);box-shadow:0 26px 50px -24px rgba(15,23,42,.55)}
+.app:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.pic{height:210px;display:grid;place-items:center}
+.app[hidden]{display:none}
+.ms .pic{background:var(--teal2)}.sl .pic{background:var(--violet2)}
+.pic svg{height:170px;width:auto}
+.body{padding:20px 24px 6px}
+.body h2{font-size:32px}
+.ms h2{color:var(--teal)}.sl h2{color:var(--violet)}
+@media (prefers-color-scheme:dark){.ms h2{color:#5eead4}.sl h2{color:#c4b5fd}}
+:root[data-theme=dark] .ms h2{color:#5eead4}:root[data-theme=dark] .sl h2{color:#c4b5fd}
+:root[data-theme=light] .ms h2{color:var(--teal)}:root[data-theme=light] .sl h2{color:var(--violet)}
+.body p{margin:8px 0 0;color:var(--soft)}
+.go{margin:18px 24px 24px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;color:#fff;font:700 19px 'Red Hat Display',sans-serif}
+.ms .go{background:var(--teal)}.sl .go{background:var(--violet)}
+</style>
+<main class="wrap">
+<section class="apps">
+  <a class="app ms" href="{MS}">
+    <div class="pic"><svg viewBox="0 0 240 170" aria-hidden="true"><g fill="none" stroke="#0f766e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M70 40l35 20v40l-35 20-35-20V60z"/><path d="M47 66v28M93 66v28"/><path d="M105 60l35-20 35 20v40"/><path d="M140 40v-22"/><path d="M175 100l30 17"/><path d="M144 46l25 14"/></g><text x="140" y="16" font-family="Red Hat Display,sans-serif" font-weight="900" font-size="22" fill="#dc2626" text-anchor="middle">O</text><text x="216" y="130" font-family="Red Hat Display,sans-serif" font-weight="900" font-size="22" fill="#2563eb" text-anchor="middle">N</text><g transform="translate(150 112)"><path d="M14 0h22v18l18 34q4 10-6 10H2q-10 0-6-10l18-34z" fill="#fff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/><path d="M4 48h42l-4-10H8z" fill="#2dd4bf"/></g></svg></div>
+    <div class="body"><h2>MolSketch</h2><p>Draw structures, reactions and lab apparatus. Includes 3D, spectra, orbitals, MO diagrams and a sticker tool with 10,000 chemistry stickers in 13 languages.</p></div>
+    <span class="go">Open MolSketch →</span>
+  </a>
+  <a class="app sl" href="{SL}" {SLHIDE}>
+    <div class="pic"><svg viewBox="0 0 240 170" aria-hidden="true"><g transform="rotate(-8 120 85)"><rect x="40" y="22" width="160" height="126" rx="30" fill="#fff" stroke="#fff" stroke-width="14"/><rect x="40" y="22" width="160" height="126" rx="30" fill="#ffe28c" stroke="#0f172a" stroke-width="5"/><path d="M98 44h44v14h-6v26l26 44q4 10-8 10H86q-12 0-8-10l26-44V58h-6z" fill="#e0f2fe" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/><path d="M90 112h60l12 22q2 4-4 4H82q-6 0-4-4z" fill="#ec4899"/><circle cx="108" cy="104" r="4" fill="#0f172a"/><circle cx="132" cy="104" r="4" fill="#0f172a"/><path d="M112 114q8 7 16 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/></g><path d="M206 18q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14z" fill="#7047f6"/></svg></div>
+    <div class="body"><h2>StickerLab</h2><p>A science sticker studio with 635 designs. Add holo and neon finishes, shapes, text and motion, then export sticker packs.</p></div>
+    <span class="go">Open StickerLab →</span>
+  </a>
+</section>
+</main>
+
+<style>
+.more{margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.box{border-top:4px solid var(--teal);padding-top:12px}
+.box h3{margin:0 0 6px;font:700 18px 'Red Hat Display',sans-serif}
+.box p{margin:0;color:var(--soft);font-size:15px}
+.box a{color:var(--teal);font-weight:700}
+@media (prefers-color-scheme:dark){.box a{color:#5eead4}}
+footer{margin:48px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+<section class="wrap more">
+  <div class="box"><h3>Desktop apps</h3><p>MolSketch and StickerLab as Windows <b>.exe</b>, Mac <b>.dmg</b> and Linux files: <a href="https://github.com/maldamen/molsketch/releases">Releases</a>, or the latest build under <a href="https://github.com/maldamen/molsketch/actions">Actions</a>.</p></div>
+  <div class="box"><h3>Tip: bookmark this page</h3><p>Your drawings are saved in this browser. To move them to another computer, use <i>File → Save</i> in MolSketch or <i>Save project</i> in StickerLab.</p></div>
+  <div class="box"><h3>Source</h3><p>Code, build scripts and instructions are at <a href="https://github.com/maldamen/molsketch">github.com/maldamen/molsketch</a>.</p></div>
+</section>
+<footer><div class="wrap">© Prof. Dr. Murad A. AlDamen · Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan</div></footer>
+</body>
+</html>

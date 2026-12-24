@@ -1,5 +1,6 @@
 # Puts both apps online:
-#   MolSketch  -> https://<username>.github.io/<repo>/
+#   Start page -> https://<username>.github.io/<repo>/
+#   MolSketch  -> https://<username>.github.io/<repo>/molsketch/
 #   StickerLab -> https://<username>.github.io/<repo>/stickerlab/
 # One-time setup: Settings -> Pages -> Source: "GitHub Actions".
 name: Publish web version
@@ -8,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["apps/**"]
+    paths: ["apps/**", "portable/**"]
 
 permissions:
   contents: read
@@ -29,9 +30,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble site
         run: |
-          mkdir -p site/stickerlab
-          cp apps/molsketch/index.html site/
+          mkdir -p site/molsketch site/stickerlab
+          cp apps/molsketch/index.html site/molsketch/
           cp apps/stickerlab/index.html site/stickerlab/
+          python3 portable/make_portal.py molsketch/ stickerlab/ expanded site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
