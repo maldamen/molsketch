@@ -1,0 +1,100 @@
+# ======================================================================
+# Builds the apps in the cloud. You don't need a Windows PC or Node.js.
+#
+# On GitHub: Actions -> "Build MolSketch apps" -> Run workflow.
+# About 8 minutes later, download from the "Artifacts" box at the bottom:
+#
+#   No-install packages (just unzip and double-click; work on any PC):
+#     MolSketch-Compact   -> MolSketch only (about 0.3 MB)
+#     MolSketch-Expanded  -> MolSketch + the separate StickerLab app
+#
+#   Desktop apps (.exe for Windows, .dmg for Mac, .AppImage for Linux):
+#     Apps-Windows / Apps-macOS / Apps-Linux
+#     each holds MolSketch and StickerLab as two separate programs
+#
+# Pushing a tag such as v1.0.1 also attaches everything to a GitHub Release.
+# ======================================================================
+name: Build MolSketch apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  portable:
+    name: No-install packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble Compact and Expanded folders
+        run: |
+          set -e
+          for ED in Compact Expanded; do
+            D="out/MolSketch-$ED"; mkdir -p "$D/MolSketch"
+            cp apps/molsketch/index.html "$D/MolSketch/"
+            cp "portable/Start MolSketch.bat" "portable/Start MolSketch (Mac).command" "$D/"
+            cp "portable/READ ME - $ED.txt" "$D/READ ME.txt"
+          done
+          D=out/MolSketch-Expanded; mkdir -p "$D/StickerLab"
+          cp apps/stickerlab/index.html "$D/StickerLab/"
+          cp "portable/Start StickerLab.bat" "portable/Start StickerLab (Mac).command" "$D/"
+          chmod +x out/*/*.command
+          cd out && zip -qr MolSketch-Compact.zip MolSketch-Compact && zip -qr MolSketch-Expanded.zip MolSketch-Expanded
+      - uses: actions/upload-artifact@v4
+        with: { name: MolSketch-Compact, path: out/MolSketch-Compact }
+      - uses: actions/upload-artifact@v4
+        with: { name: MolSketch-Expanded, path: out/MolSketch-Expanded }
+      - name: Attach to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.zip
+
+  desktop:
+    name: Desktop apps on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: Apps-Windows
+            cmd: npm run dist:win
+          - os: macos-latest
+            artifact: Apps-macOS
+            cmd: npm run dist:mac
+          - os: ubuntu-latest
+            artifact: Apps-Linux
+            cmd: npm run dist:linux
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install
+      - name: Build MolSketch and StickerLab
+        run: ${{ matrix.cmd }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Attach to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage

@@ -1,0 +1,59 @@
+{
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "publish": null,
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "artifactName": "MolSketch-${version}-setup.exe"
+  },
+  "mac": {
+    "target": [
+      "dmg"
+    ],
+    "icon": "build/icon.png",
+    "category": "public.app-category.education",
+    "artifactName": "MolSketch-${version}.${ext}"
+  },
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "icon": "build/icon.png",
+    "category": "Education",
+    "artifactName": "MolSketch-${version}.${ext}"
+  },
+  "copyright": "Prof. Dr. Murad A. AlDamen, The University of Jordan",
+  "appId": "jo.edu.ju.molsketch",
+  "productName": "MolSketch",
+  "files": [
+    "main.js",
+    "build/icon.png",
+    {
+      "from": "apps/molsketch",
+      "to": "app"
+    }
+  ],
+  "portable": {
+    "artifactName": "MolSketch-${version}-portable.exe"
+  }
+}

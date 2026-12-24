@@ -1,0 +1,20 @@
+MolSketch Expanded
+Prof. Dr. Murad A. AlDamen - Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan
+
+WHAT IS INSIDE
+MolSketch  - chemical drawing (structures, reactions, apparatus, 3D, spectra, orbitals)
+             with a simple sticker tool: 10,000 stickers in 13 languages, text stickers, molecule stickers
+StickerLab - the separate science sticker studio: 635 designs, finishes, shapes, text, motion, packs
+
+HOW TO START  (nothing to install - no Node.js, no Python)
+  Windows: unzip the folder first, then double-click "Start MolSketch.bat" or "Start StickerLab.bat".
+           It opens in its own window using Microsoft Edge, which every Windows 10/11 PC has.
+  Mac:     right-click "Start MolSketch (Mac).command" -> Open (first time only).
+  Any computer: you can also just open MolSketch\index.html in Chrome, Edge or Firefox.
+
+NOTES
+  - Unzip before starting. Running from inside the zip will not work.
+  - Your designs are kept in the app window's own storage on this computer.
+    Use File -> Save to keep a copy you can move to another computer.
+  - Works offline. Only the PubChem/ChemSpider links, the NMR Suite link and web fonts need internet.
+  - If Windows shows "Windows protected your PC", click More info -> Run anyway.
