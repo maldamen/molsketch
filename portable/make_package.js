@@ -5,7 +5,7 @@
   usage: node portable/make_package.js <compact|expanded> <output folder> [package|site|artifact]
 
     compact   MolSketch only
-    expanded  MolSketch, CIF Figure Studio, Molecule Studio, Molecular Studio and StickerLab
+    expanded  MolSketch, Figuring Crystal Studio, Molecule Studio, Molecular Studio, Plot Studio and StickerLab
 
     package   (default) a folder to unzip and use: START HERE.html, launchers, READ ME, one folder per app
     site      a website for GitHub Pages: index.html start page + one folder per app

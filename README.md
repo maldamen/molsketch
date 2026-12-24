@@ -7,9 +7,9 @@ Six chemistry and data apps that run in the browser. Each one is a single HTML f
 | App | What it does |
 |---|---|
 | **MolSketch** | Chemical drawing: structures, reactions, apparatus, Schlenk line, 3D, spectra, orbitals and MO diagrams. Includes a simple sticker tool with 10,000 stickers in 13 languages. |
-| **CIF Figure Studio** | Publication crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing, symmetry elements, powder XRD, morphology and POV-Ray. |
+| **Figuring Crystal Studio** | Publication crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing, symmetry elements, powder XRD, morphology and POV-Ray. |
 | **Molecule Studio** | Cinematic 3D molecules from XYZ, CIF, PDB, MOL or cube files, with a model builder, styles, themes, a morpher, analysis and showcase movies. |
-| **Figuring Crystal Studio** | A simple, quick tool: turns a picture of a structure, a name or a SMILES into a model with its properties, in 2D and 3D. *(formerly Molecular Studio)* |
+| **Molecular Studio** | A simple, quick tool: turns a picture of a structure, a name or a SMILES into a model with its properties, in 2D and 3D. |
 | **Plot Studio** | Origin-style data analysis and graphing in seven linked parts: Sheets, Lab fitting, Notebook, Studio figures, Math, a calculator and the Classic view, all working on one shared project. It opens Origin `.opj`/`.opju`, Excel, CSV, HDF5, netCDF and FITS files. |
 | **StickerLab** | A science sticker studio with 635 designs, holo and neon finishes, shapes, text, motion and sticker packs. |
 
@@ -46,7 +46,7 @@ Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If 
 
 ## Route D — the website
 
-The site is live at **https://maldamen.github.io/molsketch/**, with the start page and every app under it (`…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/`, `…/plot-studio/`, `…/stickerlab/`).
+The site is live at **https://maldamen.github.io/molsketch/**, with the start page and every app under it (`…/molsketch/`, `…/figuring-crystal-studio/`, `…/molecule-studio/`, `…/molecular-studio/`, `…/plot-studio/`, `…/stickerlab/`).
 
 It updates by itself: any change to `apps/` or `portable/` rebuilds it and pushes it to the `gh-pages` branch. To refresh it by hand, run **Actions → Publish web version**.
 
@@ -55,7 +55,7 @@ It updates by itself: any change to `apps/` or `portable/` rebuilds it and pushe
 ## Things that will happen
 
 - **"Windows protected your PC".** The programs are not code-signed. Click *More info* → *Run anyway*.
-- **Offline.** MolSketch and StickerLab work completely offline. CIF Figure Studio, Molecule Studio, Figuring Crystal Studio and Plot Studio may load some libraries from the internet the first time they open.
+- **Offline.** MolSketch and StickerLab work completely offline. Figuring Crystal Studio, Molecule Studio, Molecular Studio and Plot Studio may load some libraries from the internet the first time they open.
 - **Saving your work.** Work is kept in the app window's storage on that computer. Use each app's Save or Export to keep a copy you can move to another computer.
 
 ## Adding or updating an app

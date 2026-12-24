@@ -2,9 +2,9 @@
 # and pushes it to the gh-pages branch, which GitHub Pages serves at:
 #   Start page              -> https://maldamen.github.io/molsketch/
 #   MolSketch               -> .../molsketch/
-#   CIF Figure Studio       -> .../cif-studio/
 #   Molecule Studio         -> .../molecule-studio/
 #   Figuring Crystal Studio -> .../figuring-crystal-studio/
+#   Molecular Studio        -> .../molecular-studio/
 #   Plot Studio             -> .../plot-studio/
 #   StickerLab              -> .../stickerlab/
 name: Publish web version

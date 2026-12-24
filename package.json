@@ -2,7 +2,7 @@
   "name": "molsketch",
   "productName": "MolSketch",
   "version": "1.0.0",
-  "description": "MolSketch Chemistry Suite: MolSketch, CIF Figure Studio, Molecule Studio, Figuring Crystal Studio, Plot Studio and StickerLab - Prof. Dr. Murad A. AlDamen, The University of Jordan",
+  "description": "MolSketch Chemistry Suite: MolSketch, Figuring Crystal Studio, Molecule Studio, Molecular Studio, Plot Studio and StickerLab - Prof. Dr. Murad A. AlDamen, The University of Jordan",
   "author": "Prof. Dr. Murad A. AlDamen",
   "license": "UNLICENSED",
   "main": "main.js",
