@@ -1,8 +1,8 @@
-# MolSketch Chemistry Suite
+# JOMolStudio — MolSketch Chemistry Suite
 
 **Author:** Prof. Dr. Murad A. AlDamen, Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan
 
-Five chemistry apps that run in the browser. Each one is a single HTML file, so nothing needs to be installed.
+Six chemistry and data apps that run in the browser. Each one is a single HTML file, so nothing needs to be installed.
 
 | App | What it does |
 |---|---|
@@ -10,6 +10,7 @@ Five chemistry apps that run in the browser. Each one is a single HTML file, so 
 | **CIF Figure Studio** | Publication crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing, symmetry elements, powder XRD, morphology and POV-Ray. |
 | **Molecule Studio** | Cinematic 3D molecules from XYZ, CIF, PDB, MOL or cube files, with a model builder, styles, themes, a morpher, analysis and showcase movies. |
 | **Figuring Crystal Studio** | A simple, quick tool: turns a picture of a structure, a name or a SMILES into a model with its properties, in 2D and 3D. *(formerly Molecular Studio)* |
+| **Plot Studio** | Origin-style data analysis and graphing in seven linked parts: Sheets, Lab fitting, Notebook, Studio figures, Math, a calculator and the Classic view, all working on one shared project. It opens Origin `.opj`/`.opju`, Excel, CSV, HDF5, netCDF and FITS files. |
 | **StickerLab** | A science sticker studio with 635 designs, holo and neon finishes, shapes, text, motion and sticker packs. |
 
 The suite comes in two versions:
@@ -17,7 +18,7 @@ The suite comes in two versions:
 | Version | Contents |
 |---|---|
 | **Compact** | MolSketch only (≈ 0.3 MB) |
-| **Expanded** | all five apps, with a **START HERE** page to choose between them (≈ 17 MB) |
+| **Expanded** | all six apps, with a **START HERE** page to choose between them (≈ 19 MB) |
 
 ---
 
@@ -47,19 +48,19 @@ Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If 
 
 Go to **Settings → Pages → Source** and choose **GitHub Actions**, then run **Actions → Publish web version**. The site will be at:
 - Start page: `https://maldamen.github.io/molsketch/`
-- each app at `…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/` and `…/stickerlab/`
+- each app at `…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/`, `…/plot-studio/` and `…/stickerlab/`
 
 ---
 
 ## Things that will happen
 
 - **"Windows protected your PC".** The programs are not code-signed. Click *More info* → *Run anyway*.
-- **Offline.** MolSketch and StickerLab work completely offline. CIF Figure Studio, Molecule Studio and Figuring Crystal Studio load some 3D or chemistry libraries from the internet the first time they open.
+- **Offline.** MolSketch and StickerLab work completely offline. CIF Figure Studio, Molecule Studio, Figuring Crystal Studio and Plot Studio may load some libraries from the internet the first time they open.
 - **Saving your work.** Work is kept in the app window's storage on that computer. Use each app's Save or Export to keep a copy you can move to another computer.
 
 ## Adding or updating an app
 
-1. Put the app's single HTML file at `apps/<id>/index.html`.
+1. Put the app's HTML at `apps/<id>/index.html`. An app can have several files (like Plot Studio); the whole folder is copied.
 2. Add an entry to `portable/apps.json` with its id, name, description, colours and icon. Set `"compact": true` to include it in the Compact version as well.
 3. Push the change. The start page, packages, desktop apps and website are rebuilt from these two places.
 

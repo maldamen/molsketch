@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot Studio Notebook</title>
+<meta name="claude:search" content="Plot Studio Notebook: a computational notebook with Python, JavaScript and text cells that reads and writes the sheets of the shared Plot Studio project. Run code on your data, draw charts inline, write notes with LaTeX, and save or open Jupyter .ipynb files. Claret and white, part of the Plot Studio suite.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17131a);--ink:light-dark(#1d1a1f,#efe9ea);--mute:light-dark(#625b63,#b5abb2);--line:light-dark(#e6dfe2,#352c36);--card:light-dark(#faf7f8,#211b24);--code:light-dark(#f6f2f4,#1c1720);--cl:#6e1d3a;--cl2:light-dark(#6e1d3a,#c9567c);--gold:#c08a2e;--err:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--cl);color:#fff;padding:18px max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}main .wrap.nbgrid{max-width:1480px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+h1{font:700 40px/1.05 'Cormorant Garamond',Georgia,serif;margin:0;flex:1}
+h1 a{color:inherit;text-decoration:none}h1 span{font-weight:600;opacity:.82}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn,select{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+header button,header .btn,header select{background:transparent;color:#fff;border-color:rgb(255 255 255/.5)}
+header select option{color:#000}
+button.pri{background:var(--cl);color:#fff;border-color:var(--cl)}header button.pri{background:#fff;color:var(--cl)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#kstate{font-size:14px;opacity:.9}
+main{padding:22px max(4vw,16px) 60px}
+.help{background:var(--card);border-radius:10px;padding:12px 16px;font-size:14.5px;margin-bottom:18px}
+.help code{font:13px 'JetBrains Mono',monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.cell{border-left:4px solid var(--line);padding:4px 0 4px 12px;margin:0 0 16px}
+.cell.run{border-left-color:var(--gold)}.cell.ok{border-left-color:var(--cl2)}.cell.bad{border-left-color:var(--err)}
+.ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;font-size:13px;color:var(--mute)}
+.ch .n{font:13px 'JetBrains Mono',monospace;min-width:44px}
+.ch button,.ch select{min-height:32px;padding:0 10px;font-size:13px}
+.ch .sp{flex:1}
+textarea{width:100%;font:14.5px/1.5 'JetBrains Mono',ui-monospace,monospace;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;tab-size:4}
+.md textarea{font-family:Inter,sans-serif}
+.out{margin-top:8px;font:13.5px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-x:auto}
+.out .e{color:var(--err)}
+.out .plot{width:100%;height:380px;font-family:Inter,sans-serif;white-space:normal}
+.out table{border-collapse:collapse;font-size:13px}.out td,.out th{border:1px solid var(--line);padding:2px 8px;text-align:right}
+.rendered{font:16px/1.6 Inter,sans-serif;white-space:normal;cursor:text}
+.rendered h1,.rendered h2,.rendered h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;margin:.3em 0}
+.rendered code{background:var(--code);padding:1px 5px;border-radius:4px}
+.add{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#note{min-height:1.4em;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header .btn.open{background:#fff;color:#6e1d3a;border-color:#fff;font-weight:600}header .btn.open:hover{background:#f6e9ee}
+
+.nbgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+body.gon .nbgrid{grid-template-columns:minmax(0,1fr) 360px}
+.guide{display:none;background:var(--card);border-radius:12px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+body.gon .guide{display:block}
+@media(max-width:980px){body.gon .nbgrid{grid-template-columns:minmax(0,1fr)}.guide{position:static;max-height:none;order:-1}}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ghead h2{font:700 26px/1 'Cormorant Garamond',Georgia,serif;margin:0}
+.tabs2{display:flex;gap:4px}.tabs2 button{min-height:32px;font-size:13px;padding:0 12px}.tabs2 button[aria-pressed=true]{background:var(--cl);color:#fff;border-color:var(--cl)}
+#gq{width:100%;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font:14px Inter,sans-serif;margin-bottom:10px}
+.grecs{display:grid;gap:6px}
+.grec{display:block;width:100%;text-align:left;border-radius:10px;padding:8px 12px;height:auto;min-height:48px;background:var(--bg)}
+.grec b{display:block;font-weight:600;font-size:14px}.grec small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.gsub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.gback{min-height:30px;font-size:12.5px;padding:0 10px;margin-bottom:8px}
+.guide h3{font:700 22px/1.1 'Cormorant Garamond',Georgia,serif;margin:2px 0 4px}
+.gdoc{color:var(--mute);font-size:13px;margin:0 0 8px}
+.gform{display:grid;gap:8px;margin-bottom:10px}
+.gform label{display:grid;gap:3px;font-size:12.5px;color:var(--mute);font-weight:500}
+.gform select,.gform input:not([type=checkbox]){min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;font:13.5px Inter,sans-serif;width:100%}
+.gform fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0}.gform legend{font-size:12.5px;color:var(--mute);padding:0 4px}
+label.gchk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:13.5px!important;min-height:30px}
+.gchk input{width:17px;height:17px;accent-color:var(--cl)}
+.gcode,.gcmd pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12.5px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word;margin:0 0 8px;max-height:320px;overflow:auto}
+.gbtn{display:flex;flex-wrap:wrap;gap:6px}.gbtn button{min-height:34px;font-size:13px;padding:0 12px}
+.gcmd{border-bottom:1px solid var(--line);padding:10px 0}.gcmd:last-child{border-bottom:0}
+.gsig{font:500 13px 'JetBrains Mono',monospace;color:var(--cl2);word-break:break-word}
+.gcmd .gdoc{margin:4px 0 6px}
+.gnone{color:var(--mute);font-size:13.5px}
+.nbac{position:absolute;z-index:50;width:420px;max-width:calc(100vw - 16px);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgb(0 0 0/.22);padding:4px;font-size:13px}
+.nbac[hidden]{display:none}
+.aci{padding:6px 10px;border-radius:7px;cursor:pointer}.aci b{display:block;font:500 12.5px 'JetBrains Mono',monospace;color:var(--ink);word-break:break-word}.aci small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.aci.on{background:color-mix(in srgb,var(--cl) 13%,transparent)}
+.acf{color:var(--mute);font-size:11px;padding:4px 10px 2px;border-top:1px solid var(--line);margin-top:2px}
+.sig{margin-top:4px;padding:6px 10px;border-radius:8px;background:var(--card);font-size:12.5px;color:var(--mute)}.sig code{font:12.5px 'JetBrains Mono',monospace;color:var(--ink)}.sig u{text-decoration-color:var(--gold);text-decoration-thickness:2px;font-weight:600}
+.sig .lnk{min-height:24px;padding:0 8px;font-size:12px;margin-left:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <h1><a href="index.html" title="Back to the Plot Studio hub">Plot Studio</a> <span>Notebook</span></h1>
+ <div class="bar"><span id="kstate">Python starts when you run a Python cell.</span>
+  <label class="btn open" for="openf"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h4l1.6 1.8H16a1.5 1.5 0 0 1 1.5 1.5v7.2A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Open .ipynb<input type="file" id="openf" accept=".ipynb,.json" hidden></label><button id="saveipynb">Save .ipynb</button><button id="runall">▶ Run all</button><button id="gtoggle" aria-pressed="true" aria-controls="guide" title="Show or hide the command guide">Guide</button>
+  <select id="prog" aria-label="Program"><option value="">Open program…</option><option value="studio">Studio</option><option value="sheet">Sheets</option><option value="lab">Lab</option><option value="classic">Classic</option><option value="math">Math</option><option value="calculator">Calculator</option><option value="index">Hub</option></select></div>
+</div></header>
+<main><div class="wrap nbgrid"><div class="nbmain">
+ <div class="help"><b>Your project is here.</b> New to code? Pick a recipe in the Guide, fill in the blanks and press Insert and run. While you type, suggestions appear: Tab or Enter inserts one, Ctrl+Space asks for them. In Python: <code>studio.sheets()</code> lists sheets, <code>studio.get("Book1/Sheet1")</code> returns its columns as a dict of lists, <code>studio.put("Result", {"x": xs, "y": ys})</code> writes a new sheet that Studio, Sheets, Lab and Classic see at once, and <code>studio.plot(x, y)</code> draws a chart here. <code>import numpy</code> or <code>import scipy</code> loads them on first use. JavaScript cells get the same <code>studio</code> object. Text cells take Markdown and LaTeX between $ signs. Shift+Enter runs a cell.</div>
+ <div id="cells"></div>
+ <div class="add"><button data-add="py">+ Python</button><button data-add="js">+ JavaScript</button><button data-add="md">+ Text</button></div>
+ <p id="note" aria-live="polite"></p>
+ </div>
+ <aside id="guide" class="guide" aria-label="Command guide">
+  <div class="ghead"><h2>Guide</h2><div class="tabs2" id="gtabs" role="group" aria-label="Guide view"><button data-gt="recipes" aria-pressed="true">Recipes</button><button data-gt="cmds" aria-pressed="false">Commands</button></div></div>
+  <input type="search" id="gq" placeholder="Search: fit, peaks, mean, plot…" aria-label="Search the guide">
+  <div id="gbody"></div>
+ </aside>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='plot-studio-v3',PYV='0.29.5',PYURL=`https://cdn.jsdelivr.net/pyodide/v${PYV}/full/`;
+const note=t=>{$('note').textContent=t};
+let P=null;const loadP=()=>{try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}if(!P||!Array.isArray(P.sheets))P={books:[],folders:[],sheets:[],notes:[],cur:0};P.books=P.books||[];return P};
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P));return true}catch(e){note('The project could not be saved in this browser: '+e.message);return false}};
+loadP();try{localStorage.setItem('plot-studio-last','notebook')}catch(e){}
+const SAMPLE=[{t:'md',src:'# Analysis notebook\nRuns on the sheets of your Plot Studio project. The mean of a sample is $\\bar{x} = \\frac{1}{n}\\sum_i x_i$.'},
+ {t:'py',src:'print(studio.sheets())'},
+ {t:'py',src:'import numpy as np\nx = np.linspace(0, 10, 200)\ny = np.exp(-x / 4) * np.cos(2 * np.pi * 0.8 * x)\nstudio.plot(x, y, title="Damped oscillation")\nstudio.put("Damped oscillation", {"t": x, "signal": y})'}];
+let cells=(Array.isArray(P.nb)&&P.nb.length?P.nb:SAMPLE).map(c=>({t:c.t,src:c.src,out:'',view:c.t==='md'}));let count=0;
+const persistNb=()=>{loadP();P.nb=cells.map(c=>({t:c.t,src:c.src}));saveP()};
+/* the studio API shared by Python and JavaScript cells */
+const colLetters=k=>{let s='';k++;while(k>0){const m=(k-1)%26;s=String.fromCharCode(65+m)+s;k=Math.floor((k-1)/26)}return s};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const sheetName=s=>((P.books.find(b=>b.id===s.bid)||{}).name||'Book')+'/'+s.name;
+let curOut=null;
+const studio={
+ sheets(){loadP();return P.sheets.map(sheetName)},
+ get(name){loadP();const s=P.sheets.find(x=>sheetName(x)===name)||P.sheets.find(x=>x.name===name);if(!s)throw new Error('No sheet called "'+name+'". studio.sheets() lists them.');
+  const n=Math.max(0,...s.cols.map(c=>{let k=c.v.length;while(k>0&&(c.v[k-1]===null||c.v[k-1]===undefined||c.v[k-1]===''))k--;return k}));const o={};s.cols.forEach(c=>{let k=(c.long||c.name).trim()||c.name;while(k in o)k+='_';o[k]=c.v.slice(0,n).map(v=>v===null?undefined:v)});return o},
+ put(name,data){loadP();const ent=Object.entries(data||{});if(!ent.length)throw new Error('studio.put needs a dict of columns, such as {"x": xs, "y": ys}.');
+  let b=P.books.find(x=>x.name==='Notebook results');if(!b){b={id:uid(),name:'Notebook results',folder:null};P.books.push(b)}
+  const nm=String(name||'Result').slice(0,60),old=P.sheets.findIndex(s=>s.bid===b.id&&s.name===nm);
+  const cols=ent.map(([k,v],j)=>({name:colLetters(j),long:String(k),units:'',cmt:'',role:j===0?'X':'Y',f:'',v:Array.from(v,x=>x===null||x===undefined?null:typeof x==='number'?(isFinite(x)?x:null):typeof x==='bigint'?Number(x):String(x))}));
+  const sh={name:nm,cols,g:{follow:true,series:[]},bid:b.id};if(old>=0)P.sheets[old]=sh;else P.sheets.push(sh);saveP();return 'Notebook results/'+nm},
+ plot(x,y,opts){opts=opts||{};if(!curOut)return;const d=document.createElement('div');d.className='plot';curOut.appendChild(d);
+  const xs=Array.from(x||[]),ys=y===undefined||y===null?null:Array.from(y);const tr=ys?{x:xs,y:ys}:{y:xs};tr.type='scatter';tr.mode=opts.kind==='markers'||opts.kind==='scatter'?'markers':opts.kind==='both'?'lines+markers':'lines';if(opts.kind==='bar')tr.type='bar';tr.line={color:'#6e1d3a',width:2};tr.marker={color:'#6e1d3a'};
+  loadPlotly().then(()=>Plotly.newPlot(d,[tr],{title:opts.title?{text:String(opts.title)}:undefined,margin:{l:56,r:20,t:opts.title?48:20,b:48},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, sans-serif',color:getComputedStyle(document.body).color},xaxis:{title:{text:opts.xlabel||''},zeroline:false},yaxis:{title:{text:opts.ylabel||''},zeroline:false}},{displaylogo:false,responsive:true})).catch(()=>{d.textContent='The chart library could not load.'})},
+ plot_many(list,opts){opts=opts||{};if(!curOut)return;const d=document.createElement('div');d.className='plot';curOut.appendChild(d);const C=['#6e1d3a','#2f6f9f','#c08a2e','#3d8b5a','#8e5aa8','#b14a3a'];
+  const arr=Array.isArray(list)?list:Object.entries(list||{}).map(([name,v])=>({name,x:v[0],y:v[1],kind:v[2]}));
+  const trs=arr.map((s,i)=>{const k=s.kind||'lines';return {name:String(s.name??('series '+(i+1))),x:Array.from(s.x||[]),y:Array.from(s.y||[]),type:k==='bar'?'bar':'scatter',mode:k==='markers'||k==='scatter'?'markers':k==='both'?'lines+markers':'lines',line:{color:C[i%6],width:2.2},marker:{color:C[i%6],size:7}}});
+  loadPlotly().then(()=>Plotly.newPlot(d,trs,{title:opts.title?{text:String(opts.title)}:undefined,showlegend:trs.length>1,margin:{l:56,r:20,t:opts.title?48:20,b:48},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, sans-serif',color:getComputedStyle(document.body).color},xaxis:{title:{text:opts.xlabel||''},zeroline:false},yaxis:{title:{text:opts.ylabel||''},zeroline:false}},{displaylogo:false,responsive:true})).catch(()=>{d.textContent='The chart library could not load.'})},
+ num(v){return Array.from(v||[],x=>{const n=typeof x==='number'?x:parseFloat(x);return Number.isFinite(n)?n:NaN})},
+ table(o){if(!curOut)return;const k=Object.keys(o||{}),n=Math.min(50,Math.max(0,...k.map(x=>(o[x]||[]).length)));const t=document.createElement('div');t.innerHTML=`<table><thead><tr>${k.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr>${k.map(x=>`<td>${esc((o[x]||[])[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;curOut.appendChild(t)}};
+const scriptP={};const loadScript=u=>scriptP[u]||(scriptP[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>{delete scriptP[u];rej(new Error('Could not load '+u))};document.head.appendChild(s)}));
+const loadPlotly=()=>window.Plotly?Promise.resolve():loadScript('https://cdn.plot.ly/plotly-2.35.2.min.js');
+/* Python */
+let py=null,pyP=null;
+const PRE=`
+import studio_js
+from pyodide.ffi import to_js
+def _plain(v):
+    try:
+        import numpy as _np
+        if isinstance(v,_np.ndarray): return v.tolist()
+        if isinstance(v,_np.generic): return v.item()
+    except ImportError: pass
+    try:
+        import pandas as _pd
+        if isinstance(v,(_pd.Series,_pd.Index)): return v.tolist()
+    except ImportError: pass
+    return list(v) if hasattr(v,'__iter__') and not isinstance(v,(str,bytes,dict)) else v
+class _Studio:
+    def sheets(self): return studio_js.sheets().to_py()
+    def get(self,name): return studio_js.get(name).to_py()
+    def put(self,name,data):
+        try:
+            import pandas as _pd
+            if isinstance(data,_pd.DataFrame): data={k:data[k] for k in data.columns}
+        except ImportError: pass
+        from pyodide.ffi import to_js as _tj
+        from js import Object
+        return studio_js.put(name,_tj({str(k):_plain(v) for k,v in data.items()},dict_converter=Object.fromEntries))
+    def plot(self,x,y=None,kind="lines",title="",xlabel="",ylabel=""):
+        from js import Object
+        studio_js.plot(to_js(_plain(x)),to_js(_plain(y)) if y is not None else None,to_js({"kind":kind,"title":title,"xlabel":xlabel,"ylabel":ylabel},dict_converter=Object.fromEntries))
+    def num(self,values):
+        import numpy as _np
+        out=[]
+        for v in values:
+            try: out.append(float(v))
+            except (TypeError, ValueError): out.append(float("nan"))
+        return _np.array(out)
+    def plot_many(self,series,title="",xlabel="",ylabel=""):
+        from js import Object
+        out=[]
+        for k,v in series.items():
+            out.append({"name":str(k),"x":_plain(v[0]),"y":_plain(v[1]),"kind":(v[2] if len(v)>2 else "lines")})
+        studio_js.plot_many(to_js(out,dict_converter=Object.fromEntries),to_js({"title":title,"xlabel":xlabel,"ylabel":ylabel},dict_converter=Object.fromEntries))
+    def table(self,data):
+        from js import Object
+        studio_js.table(to_js({str(k):_plain(v) for k,v in data.items()},dict_converter=Object.fromEntries))
+studio=_Studio()
+`;
+function startPy(){if(pyP)return pyP;$('kstate').textContent='Loading Python…';
+ pyP=loadScript(PYURL+'pyodide.js').then(()=>window.loadPyodide({indexURL:PYURL})).then(async p=>{py=p;p.registerJsModule('studio_js',studio);await p.runPythonAsync(PRE);$('kstate').textContent='Python '+p.runPython('import sys;sys.version.split()[0]')+' ready.';return p})
+  .catch(e=>{pyP=null;$('kstate').textContent='Python could not start here.';throw new Error('Python could not load in this view ('+(e&&e.message||e)+'). JavaScript and text cells still work; Python also runs when you open this file in your own browser.')});return pyP}
+async function runPy(c,out){const p=await startPy();p.setStdout({batched:s=>out.append(s+'\n')});p.setStderr({batched:s=>{const e=document.createElement('span');e.className='e';e.textContent=s+'\n';out.appendChild(e)}});
+ try{if(/studio\.num\(/.test(c.src)&&!/import numpy/.test(c.src))await p.loadPackage('numpy')}catch(e){}
+ try{await p.loadPackagesFromImports(c.src,{messageCallback:m=>{if(/Loading|Loaded/.test(m))$('kstate').textContent=m.slice(0,80)},errorCallback:()=>{}})}catch(e){}
+ const r=await p.runPythonAsync(c.src);if(r!==undefined&&r!==null){let s;try{s=r.toString()}catch(e){s=String(r)}out.append(s+'\n');if(r.destroy)r.destroy()}$('kstate').textContent='Python ready.'}
+async function runJs(c,out){const log=(...a)=>out.append(a.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ')+'\n');let f;
+ try{f=new Function('studio','console','return (async()=>{\n'+c.src+'\n})()')}catch(e){if(/unsafe-eval|Content Security/i.test(e.message))throw new Error('This view does not allow JavaScript cells to run. Python cells may still work.');throw e}
+ const r=await f(studio,{log,error:log,warn:log,info:log});if(r!==undefined)log(r)}
+/* text cells */
+let mj=null;const loadMJ=()=>mj||(mj=(window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false}},loadScript('https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js').then(()=>window.MathJax.startup.promise)));
+function md(s){const parts=String(s).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/);return parts.map(p=>/^\$/.test(p)?esc(p):esc(p).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^[-*] (.*)$/gm,'• $1').replace(/\n/g,'<br>')).join('')}
+function renderMd(el,src){el.innerHTML=md(src);if(/\$/.test(src))loadMJ().then(()=>window.MathJax.typesetPromise([el])).catch(()=>{})}
+/* the notebook */
+const LAB={py:'Python',js:'JavaScript',md:'Text'};
+function render(){$('cells').innerHTML=cells.map((c,i)=>`<div class="cell ${c.t==='md'?'md':''} ${c.st||''}" data-i="${i}"><div class="ch"><span class="n">${c.t==='md'?'':'['+(c.n||' ')+']'}</span><select data-k="t" aria-label="Cell type">${Object.entries(LAB).map(([k,l])=>`<option value="${k}"${k===c.t?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span>
+ <button data-a="run">${c.t==='md'?'Show':'Run'}</button><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button data-a="del" aria-label="Delete cell">Delete</button></div>
+ ${c.t==='md'&&c.view?`<div class="rendered" data-a="edit" tabindex="0"></div>`:`<textarea rows="${Math.max(3,c.src.split('\n').length+1)}" spellcheck="false" aria-label="${LAB[c.t]} cell ${i+1}">${esc(c.src)}</textarea>`}<div class="out"></div></div>`).join('');
+ cells.forEach((c,i)=>{const el=$('cells').children[i];if(c.t==='md'&&c.view)renderMd(el.querySelector('.rendered'),c.src);if(c.outNode)el.querySelector('.out').replaceWith(c.outNode)})}
+async function run(i){const c=cells[i];if(c.t==='md'){c.view=true;render();return}const out=document.createElement('div');out.className='out';c.outNode=out;c.st='run';render();curOut=out;
+ try{if(c.t==='py')await runPy(c,out);else await runJs(c,out);c.st='ok'}catch(e){const s=document.createElement('span');s.className='e';s.textContent=String(e&&e.message||e).split('\n').slice(-12).join('\n');out.appendChild(s);c.st='bad'}
+ c.n=++count;curOut=null;render()}
+$('cells').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const i=+t.closest('.cell').dataset.i;cells[i].src=t.value;t.rows=Math.max(3,t.value.split('\n').length+1);clearTimeout(window._pt);window._pt=setTimeout(persistNb,400)});
+$('cells').addEventListener('change',e=>{const t=e.target;if(t.dataset.k!=='t')return;const i=+t.closest('.cell').dataset.i;cells[i].t=t.value;cells[i].view=false;render();persistNb()});
+$('cells').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.cell').dataset.i,a=b.dataset.a;
+ if(a==='run')run(i);if(a==='edit'){cells[i].view=false;render();const t=$('cells').children[i].querySelector('textarea');t&&t.focus()}
+ if(a==='del'){const c=cells.splice(i,1)[0];render();persistNb();note('Cell deleted.');lastDel={c,i}}
+ if(a==='up'&&i>0){[cells[i-1],cells[i]]=[cells[i],cells[i-1]];render();persistNb()}if(a==='down'&&i<cells.length-1){[cells[i+1],cells[i]]=[cells[i],cells[i+1]];render();persistNb()}});
+let lastDel=null;
+$('cells').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey&&e.target.tagName==='TEXTAREA'){e.preventDefault();const i=+e.target.closest('.cell').dataset.i;run(i).then(()=>{if(i===cells.length-1){cells.push({t:cells[i].t==='md'?'py':cells[i].t,src:''});render()}const t=$('cells').children[i+1]?.querySelector('textarea');t&&t.focus()})}
+ if(e.key==='Tab'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();const t=e.target,s=t.selectionStart;t.setRangeText('    ',s,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}});
+document.querySelector('.add').addEventListener('click',e=>{const k=e.target.dataset.add;if(!k)return;cells.push({t:k,src:''});render();persistNb();const ts=$('cells').querySelectorAll('textarea');ts[ts.length-1]&&ts[ts.length-1].focus()});
+$('runall').onclick=async()=>{for(let i=0;i<cells.length;i++)await run(i)};
+$('prog').onchange=e=>{if(e.target.value)location.href=e.target.value+'.html'};
+let dl=null;window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{});
+$('saveipynb').onclick=async()=>{persistNb();const nb={nbformat:4,nbformat_minor:5,metadata:{kernelspec:{name:'python3',display_name:'Python 3',language:'python'},language_info:{name:'python'}},
+  cells:cells.filter(c=>c.t!=='js').map(c=>c.t==='md'?{cell_type:'markdown',metadata:{},source:c.src}:{cell_type:'code',metadata:{},execution_count:null,outputs:[],source:c.src})};
+ const s=JSON.stringify(nb,null,1);if(!dl){note('Saving files is not available in this view.');return}try{await dl.save({filename:'notebook.ipynb',data:s});note('Saved notebook.ipynb. Note: studio.* calls only work inside Plot Studio.')}catch(e){note(e&&e.code==='declined'?'Save cancelled.':'The notebook could not be saved.')}};
+$('openf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.cells))throw 0;
+  cells=o.cells.map(c=>({t:c.cell_type==='markdown'?'md':'py',src:Array.isArray(c.source)?c.source.join(''):String(c.source||''),view:c.cell_type==='markdown'}));count=0;render();persistNb();note('Opened '+f.name+'. Press Run all to run it.')}catch(err){note('That file is not a Jupyter notebook.')}};r.readAsText(f)};
+/* ---------- live guide: commands, recipes, autocomplete and signature help ---------- */
+const DOC=[
+ // the project bridge
+ ['studio.sheets','studio.sheets()','List every sheet in the project as "Book/Sheet" names.','print(studio.sheets())'],
+ ['studio.get','studio.get(name)','Read a sheet. Returns a dict: column name → list of values (empty cells are None).','d = studio.get("Book1/Sheet1")\nprint(list(d))'],
+ ['studio.put','studio.put(name, {"col": values, ...})','Write a new sheet in the "Notebook results" workbook. Every Plot Studio program sees it at once. Accepts lists, numpy arrays or a pandas DataFrame.','studio.put("Result", {"x": [1, 2, 3], "y": [2, 4, 6]})'],
+ ['studio.plot','studio.plot(x, y=None, kind="lines", title="", xlabel="", ylabel="")','Draw one series under the cell. kind: "lines", "markers", "both" or "bar".','studio.plot([1, 2, 3], [2, 4, 9], kind="both", title="Demo")'],
+ ['studio.plot_many','studio.plot_many({"name": (x, y, kind), ...}, title="", xlabel="", ylabel="")','Draw several series on one chart, for example data as markers and a fit as a line.','studio.plot_many({"data": ([1, 2, 3], [1, 4, 9], "markers"), "model": ([1, 2, 3], [1, 4, 9])}, title="Data and model")'],
+ ['studio.num','studio.num(values)','Turn a column into a numpy array of numbers; text and empty cells become nan, which np.isfinite filters out.','x = studio.num(d["A"])\nx = x[np.isfinite(x)]'],
+ ['studio.table','studio.table({"col": values, ...})','Show a table under the cell (first 50 rows).','studio.table({"x": [1, 2], "y": [3, 4]})'],
+ // numpy
+ ['np.array','np.array(values, dtype=float)','Make a numeric array. dtype=float turns empty cells into nan.','x = np.array(d["A"], dtype=float)'],
+ ['np.linspace','np.linspace(start, stop, num=50)','Evenly spaced numbers over an interval.','x = np.linspace(0, 10, 200)'],
+ ['np.arange','np.arange(start, stop, step)','Values from start up to (not including) stop.','np.arange(0, 1, 0.1)'],
+ ['np.isfinite','np.isfinite(x)','True where x is a real number (not nan or inf). Use it to drop empty cells.','m = np.isfinite(x) & np.isfinite(y)\nx, y = x[m], y[m]'],
+ ['np.mean','np.mean(x)','Average. np.nanmean ignores empty cells.','np.nanmean(x)'],
+ ['np.std','np.std(x, ddof=1)','Standard deviation; ddof=1 gives the sample estimate.','np.std(x, ddof=1)'],
+ ['np.median','np.median(x)','Middle value.','np.median(x)'],
+ ['np.polyfit','np.polyfit(x, y, deg)','Least-squares polynomial; coefficients from the highest power down.','p = np.polyfit(x, y, 2)'],
+ ['np.polyval','np.polyval(p, x)','Evaluate a polynomial from polyfit.','yfit = np.polyval(p, x)'],
+ ['np.trapezoid','np.trapezoid(y, x)','Area under a curve by the trapezoid rule.','area = np.trapezoid(y, x)'],
+ ['np.gradient','np.gradient(y, x)','Numerical derivative dy/dx.','dy = np.gradient(y, x)'],
+ ['np.interp','np.interp(xnew, x, y)','Linear interpolation at new x values (x must increase).','np.interp(2.5, x, y)'],
+ ['np.argsort','np.argsort(x)','Indices that sort x; use to sort x and y together.','o = np.argsort(x)\nx, y = x[o], y[o]'],
+ ['np.fft.rfft','np.fft.rfft(y)','Fourier transform of a real signal.','amp = np.abs(np.fft.rfft(y))'],
+ ['np.fft.rfftfreq','np.fft.rfftfreq(n, d)','Frequencies for rfft with n points spaced d apart.','f = np.fft.rfftfreq(len(y), x[1] - x[0])'],
+ ['np.corrcoef','np.corrcoef(x, y)','Correlation matrix; [0, 1] is Pearson r.','r = np.corrcoef(x, y)[0, 1]'],
+ ['np.exp','np.exp(x)','e to the power x.','np.exp(-x / 4)'],
+ ['np.log','np.log(x)','Natural logarithm (np.log10 for base 10).','np.log(x)'],
+ ['np.sqrt','np.sqrt(x)','Square root.','np.sqrt(x)'],
+ ['np.sin','np.sin(x)','Sine of x in radians.','np.sin(2 * np.pi * x)'],
+ ['np.cumsum','np.cumsum(x)','Running total.','np.cumsum(x)'],
+ ['np.diff','np.diff(x)','Differences between neighbours.','np.diff(x)'],
+ ['np.random.default_rng','np.random.default_rng(seed)','Random generator: rng.normal(mu, sd, n), rng.uniform(a, b, n).','rng = np.random.default_rng(1)\nnoise = rng.normal(0, 0.1, 100)'],
+ // scipy
+ ['curve_fit','curve_fit(f, x, y, p0=None, sigma=None, maxfev=...)','Non-linear least-squares fit of f(x, *params). Returns (params, covariance). from scipy.optimize import curve_fit','p, cov = curve_fit(f, x, y, p0=[1, 0])'],
+ ['linregress','linregress(x, y)','Straight-line fit with slope, intercept, r, p and stderr. from scipy.stats import linregress','r = linregress(x, y)\nprint(r.slope, r.intercept, r.rvalue**2)'],
+ ['ttest_ind','ttest_ind(a, b, equal_var=False)','Two-sample t-test (Welch by default here). from scipy.stats import ttest_ind','t, p = ttest_ind(a, b, equal_var=False)'],
+ ['ttest_rel','ttest_rel(a, b)','Paired t-test. from scipy.stats import ttest_rel','ttest_rel(before, after)'],
+ ['f_oneway','f_oneway(a, b, c, ...)','One-way ANOVA. from scipy.stats import f_oneway','f_oneway(a, b, c)'],
+ ['pearsonr','pearsonr(x, y)','Pearson correlation and p-value. from scipy.stats import pearsonr','pearsonr(x, y)'],
+ ['shapiro','shapiro(x)','Shapiro–Wilk normality test. from scipy.stats import shapiro','shapiro(x)'],
+ ['savgol_filter','savgol_filter(y, window_length, polyorder)','Savitzky–Golay smoothing; window must be odd. from scipy.signal import savgol_filter','ys = savgol_filter(y, 11, 3)'],
+ ['find_peaks','find_peaks(y, prominence=None, height=None, distance=None)','Indices of peaks. from scipy.signal import find_peaks','idx, props = find_peaks(y, prominence=0.1)'],
+ ['butter','butter(order, cutoff, btype="low", fs=None)','Butterworth filter design; use with filtfilt. from scipy.signal import butter, filtfilt','b, a = butter(3, 0.1)\nyf = filtfilt(b, a, y)'],
+ ['CubicSpline','CubicSpline(x, y)','Smooth interpolating spline; call it with new x. from scipy.interpolate import CubicSpline','s = CubicSpline(x, y)\ns(2.5)'],
+ ['quad','quad(f, a, b)','Integrate a function between a and b. from scipy.integrate import quad','quad(lambda t: np.exp(-t**2), 0, 1)'],
+ ['solve_ivp','solve_ivp(f, (t0, t1), y0, t_eval=None)','Solve an ODE dy/dt = f(t, y). from scipy.integrate import solve_ivp','sol = solve_ivp(lambda t, y: -2 * y, (0, 5), [1], t_eval=np.linspace(0, 5, 100))'],
+ ['minimize','minimize(f, x0)','Minimize a function of several variables. from scipy.optimize import minimize','minimize(lambda p: (p[0] - 2)**2 + (p[1] + 1)**2, [0, 0])'],
+ // pandas
+ ['pd.DataFrame','pd.DataFrame(d)','Make a table from studio.get(...). import pandas as pd','df = pd.DataFrame(studio.get("Book1/Sheet1"))'],
+ ['df.describe','df.describe()','Count, mean, std, min, quartiles and max of every column.','print(df.describe())'],
+ ['df.corr','df.corr()','Correlation between all numeric columns.','print(df.corr())'],
+ ['df.groupby','df.groupby("col").mean()','Summaries by group.','df.groupby("group").mean()'],
+ // python
+ ['print','print(*values)','Write text under the cell. f-strings format numbers: f"{x:.3f}".','print(f"mean = {x.mean():.3f}")'],
+ ['len','len(x)','Number of items.','len(x)'],
+ ['range','range(start, stop, step)','Integers for loops.','for i in range(5):\n    print(i)'],
+ ['zip','zip(a, b)','Walk two lists together.','for a, b in zip(x, y):\n    print(a, b)'],
+ ['round','round(x, ndigits)','Round a number.','round(3.14159, 2)'],
+ ['import numpy as np','import numpy as np','Load numpy (first use downloads it).','import numpy as np'],
+ ['import pandas as pd','import pandas as pd','Load pandas.','import pandas as pd'],
+ ['from scipy.optimize import curve_fit','from scipy.optimize import curve_fit','Load the curve fitter.','from scipy.optimize import curve_fit']];
+const DOCN=new Map(DOC.map(d=>[d[0],d]));
+const lastName=n=>n.split('.').pop();
+/* sheets and their columns (same names studio.get returns) */
+function colsOf(name){loadP();const s=P.sheets.find(x=>sheetName(x)===name)||P.sheets.find(x=>x.name===name);if(!s)return [];const o=[];s.cols.forEach(c=>{let k=(c.long||c.name).trim()||c.name;while(o.includes(k))k+='_';o.push(k)});return o}
+function numColsOf(name){loadP();const s=P.sheets.find(x=>sheetName(x)===name)||P.sheets.find(x=>x.name===name);if(!s)return [];const names=colsOf(name);return names.filter((_,j)=>{const v=s.cols[j].v;let t=0,k=0;for(const x of v){if(x===null||x===undefined||x==='')continue;if(typeof x==='number'||!isNaN(+x))k++;else t++}return k>0&&k>=t})}
+let lastSheet='';
+function guessSheet(){for(let i=cells.length-1;i>=0;i--){const m=/studio\.get\(\s*["']([^"']+)["']/.exec(cells[i].src||'');if(m&&colsOf(m[1]).length)return m[1]}const s=studio.sheets();return s.length?s[s.length-1]:''}
+/* ---------- recipes: fill in a form, get working code ---------- */
+const q=s=>JSON.stringify(String(s));
+const head=v=>`import numpy as np\nd = studio.get(${q(v.sheet)})\n`;
+const xy=v=>`x = studio.num(d[${q(v.x)}])\ny = studio.num(d[${q(v.y)}])\nm = np.isfinite(x) & np.isfinite(y)\nx, y = x[m], y[m]\no = np.argsort(x)\nx, y = x[o], y[o]\n`;
+const MODELS={linear:['a * x + b',['a','b'],'[1, 0]','a·x + b'],quadratic:['a * x**2 + b * x + c',['a','b','c'],'[1, 1, 0]','a·x² + b·x + c'],cubic:['a * x**3 + b * x**2 + c * x + d0',['a','b','c','d0'],'[1, 1, 1, 0]','cubic'],
+ exponential:['a * np.exp(-x / t) + c',['a','t','c'],'[np.ptp(y) or 1, (np.ptp(x) or 1) / 3, y.min()]','a·e^(−x/t) + c'],gaussian:['a * np.exp(-(x - mu)**2 / (2 * s**2)) + c',['a','mu','s','c'],'[np.ptp(y) or 1, x[np.argmax(y)], (np.ptp(x) or 1) / 10, y.min()]','Gaussian peak'],
+ lorentzian:['a / (1 + ((x - x0) / w)**2) + c',['a','x0','w','c'],'[np.ptp(y) or 1, x[np.argmax(y)], (np.ptp(x) or 1) / 20, y.min()]','Lorentzian peak'],power:['a * x**b',['a','b'],'[1, 1]','a·x^b'],
+ logistic:['L / (1 + np.exp(-k * (x - x0))) + c',['L','k','x0','c'],'[np.ptp(y) or 1, 1, np.median(x), y.min()]','S-curve'],langmuir:['qm * K * x / (1 + K * x)',['qm','K'],'[y.max() or 1, 1]','Langmuir isotherm']};
+const RECIPES=[
+ {id:'load',t:'Read a sheet',d:'Load a sheet and list its columns.',f:[['sheet','Sheet','sheet']],code:v=>`d = studio.get(${q(v.sheet)})\nfor name, values in d.items():\n    print(f"{name}: {len(values)} values, first {values[:3]}")`},
+ {id:'plot',t:'Plot two columns',d:'A quick chart of one column against another.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Y column','col'],['kind','Style','sel',['lines','markers','both','bar']]],
+  code:v=>head(v)+xy(v)+`studio.plot(x, y, kind=${q(v.kind)}, title=${q(v.y+' vs '+v.x)}, xlabel=${q(v.x)}, ylabel=${q(v.y)})`},
+ {id:'fit',t:'Fit a curve',d:'Non-linear least squares with standard errors, R² and a residual sheet.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Y column','col'],['model','Model','sel',Object.keys(MODELS)],['save','Save fit to a sheet','chk',true]],
+  code:v=>{const [e,ps,p0]=MODELS[v.model];return head(v)+`from scipy.optimize import curve_fit\n`+xy(v)+`\ndef f(x, ${ps.join(', ')}):\n    return ${e}\n\np, cov = curve_fit(f, x, y, p0=${p0}, maxfev=20000)\nerr = np.sqrt(np.diag(cov))\nyfit = f(x, *p)\nr2 = 1 - np.sum((y - yfit)**2) / np.sum((y - y.mean())**2)\nfor name, value, e in zip(${JSON.stringify(ps)}, p, err):\n    print(f"{name} = {value:.6g} ± {e:.2g}")\nprint(f"R² = {r2:.6f}")\nxs = np.linspace(x.min(), x.max(), 400)\nstudio.plot_many({"data": (x, y, "markers"), "${v.model} fit": (xs, f(xs, *p))}, title=${q(v.model+' fit of '+v.y)}, xlabel=${q(v.x)}, ylabel=${q(v.y)})`+(v.save?`\nstudio.put(${q('Fit of '+v.y)}, {"x": x, "y": y, "fit": yfit, "residual": y - yfit})`:'')}},
+ {id:'stats',t:'Describe columns',d:'Count, mean, standard deviation, quartiles.',f:[['sheet','Sheet','sheet'],['cols','Columns','cols']],
+  code:v=>head(v)+`for name in ${JSON.stringify(v.cols)}:\n    v = studio.num(d[name])\n    v = v[np.isfinite(v)]\n    q1, q2, q3 = np.percentile(v, [25, 50, 75])\n    print(f"{name}: n={v.size}  mean={v.mean():.6g}  sd={v.std(ddof=1):.6g}  min={v.min():.6g}  Q1={q1:.6g}  median={q2:.6g}  Q3={q3:.6g}  max={v.max():.6g}")`},
+ {id:'smooth',t:'Smooth a signal',d:'Savitzky–Golay smoothing, plotted over the raw data.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Y column','col'],['win','Window (odd)','num',11],['ord','Polynomial order','num',3]],
+  code:v=>head(v)+`from scipy.signal import savgol_filter\n`+xy(v)+`ys = savgol_filter(y, ${(+v.win|1)}, ${+v.ord})\nstudio.plot_many({"raw": (x, y, "markers"), "smoothed": (x, ys)}, title="Smoothed ${v.y.replace(/"/g,'')}", xlabel=${q(v.x)}, ylabel=${q(v.y)})\nstudio.put(${q('Smoothed '+v.y)}, {"x": x, "smoothed": ys})`},
+ {id:'peaks',t:'Find peaks',d:'Peak positions, heights and widths.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Y column','col'],['prom','Minimum prominence (fraction of range)','num',0.1]],
+  code:v=>head(v)+`from scipy.signal import find_peaks, peak_widths\n`+xy(v)+`idx, props = find_peaks(y, prominence=${+v.prom} * np.ptp(y))\nw = peak_widths(y, idx, rel_height=0.5)[0] * np.mean(np.diff(x)) if len(idx) else []\nstudio.table({"x": x[idx], "height": y[idx], "FWHM": w})\nstudio.plot_many({${q(v.y)}: (x, y), "peaks": (x[idx], y[idx], "markers")}, title=f"{len(idx)} peaks", xlabel=${q(v.x)})`},
+ {id:'area',t:'Area under a curve',d:'Trapezoid integral between two x values.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Y column','col'],['a','From x','num',''],['b','To x','num','']],
+  code:v=>head(v)+xy(v)+`a, b = ${v.a===''?'x.min()':+v.a}, ${v.b===''?'x.max()':+v.b}\nk = (x >= a) & (x <= b)\nprint(f"Area from {a:g} to {b:g} = {np.trapezoid(y[k], x[k]):.6g}")`},
+ {id:'ttest',t:'Compare two columns',d:'Two-sample t-test, Welch or Student.',f:[['sheet','Sheet','sheet'],['x','First column','col'],['y','Second column','col'],['eq','Assume equal variances','chk',false]],
+  code:v=>head(v)+`from scipy.stats import ttest_ind\na = studio.num(d[${q(v.x)}])\nb = studio.num(d[${q(v.y)}])\na, b = a[np.isfinite(a)], b[np.isfinite(b)]\nt, p = ttest_ind(a, b, equal_var=${v.eq?'True':'False'})\nprint(f"means {a.mean():.6g} and {b.mean():.6g}; t = {t:.4g}, p = {p:.4g}")\nprint("The difference is significant at 5%." if p < 0.05 else "No significant difference at 5%.")`},
+ {id:'corr',t:'Correlation table',d:'Pearson r between columns.',f:[['sheet','Sheet','sheet'],['cols','Columns','cols']],
+  code:v=>`import pandas as pd\nd = studio.get(${q(v.sheet)})\ndf = pd.DataFrame({k: pd.to_numeric(pd.Series(d[k]), errors="coerce") for k in ${JSON.stringify(v.cols)}})\nc = df.corr()\nstudio.table({"": list(c.index), **{k: [round(x, 4) for x in c[k]] for k in c.columns}})`},
+ {id:'fft',t:'Frequency spectrum',d:'Fourier amplitude spectrum of a signal.',f:[['sheet','Sheet','sheet'],['x','Time column','col'],['y','Signal column','col']],
+  code:v=>head(v)+xy(v)+`dt = np.mean(np.diff(x))\namp = np.abs(np.fft.rfft(y - y.mean())) * 2 / len(y)\nfreq = np.fft.rfftfreq(len(y), dt)\nprint(f"Strongest frequency: {freq[np.argmax(amp)]:.6g}")\nstudio.plot(freq, amp, title="Amplitude spectrum", xlabel="frequency", ylabel="amplitude")\nstudio.put(${q('Spectrum of '+v.y)}, {"frequency": freq, "amplitude": amp})`},
+ {id:'norm',t:'Normalize a column',d:'Min–max, z-score or divide by the maximum.',f:[['sheet','Sheet','sheet'],['x','X column','col'],['y','Column','col'],['how','Method','sel',['min-max','z-score','divide by max']]],
+  code:v=>head(v)+xy(v)+(v.how==='min-max'?'yn = (y - y.min()) / np.ptp(y)':v.how==='z-score'?'yn = (y - y.mean()) / y.std(ddof=1)':'yn = y / np.abs(y).max()')+`\nstudio.plot(x, yn, title=${q('Normalized '+v.y)}, xlabel=${q(v.x)})\nstudio.put(${q('Normalized '+v.y)}, {${q(v.x)}: x, ${q(v.y+' normalized')}: yn})`},
+ {id:'gen',t:'Make data from a formula',d:'Evaluate y = f(x) and save it as a sheet.',f:[['expr','y =','text','np.exp(-x / 4) * np.cos(2 * np.pi * x)'],['a','x from','num',0],['b','x to','num',10],['n','Points','num',200],['name','Sheet name','text','Generated']],
+  code:v=>`import numpy as np\nx = np.linspace(${+v.a}, ${+v.b}, ${Math.max(2,+v.n|0)})\ny = ${v.expr}\nstudio.plot(x, y, title=${q('y = '+v.expr)})\nstudio.put(${q(v.name)}, {"x": x, "y": y})`},
+ {id:'ode',t:'Solve a differential equation',d:'dy/dt = f(t, y) with scipy, saved as a sheet.',f:[['rhs','dy/dt =','text','-0.5 * y + np.sin(t)'],['y0','y at start','num',1],['a','t from','num',0],['b','t to','num',20]],
+  code:v=>`import numpy as np\nfrom scipy.integrate import solve_ivp\nsol = solve_ivp(lambda t, y: ${v.rhs}, (${+v.a}, ${+v.b}), [${+v.y0}], t_eval=np.linspace(${+v.a}, ${+v.b}, 400), rtol=1e-8)\nstudio.plot(sol.t, sol.y[0], title=${q("dy/dt = "+v.rhs)}, xlabel="t", ylabel="y")\nstudio.put("ODE solution", {"t": sol.t, "y": sol.y[0]})`}];
+/* ---------- the panel ---------- */
+let gTab='recipes',gRec=null,gQ='';const GV={};
+function guideHTML(){const sheets=studio.sheets();
+ if(gTab==='cmds'){const qq=gQ.toLowerCase();const list=DOC.filter(d=>!qq||(d[0]+' '+d[2]).toLowerCase().includes(qq));
+  return list.map(d=>`<div class="gcmd"><div class="gsig">${esc(d[1])}</div><div class="gdoc">${esc(d[2])}</div><pre>${esc(d[3])}</pre><div class="gbtn"><button data-ins="${esc(d[0])}">Insert</button><button data-try="${esc(d[0])}">Try in a new cell</button></div></div>`).join('')||'<p class="gnone">No command matches. Try a recipe instead.</p>'}
+ if(gRec){const r=RECIPES.find(x=>x.id===gRec);const v=recVals(r,sheets);const needSheet=r.f.some(f=>f[2]==='sheet')&&!sheets.length;
+  const fld=([k,l,t,o])=>{const id='gf-'+k;if(t==='sheet')return sheets.length?`<label for="${id}">${l}<select id="${id}" data-f="${k}">${sheets.map(s=>`<option${s===v[k]?' selected':''}>${esc(s)}</option>`).join('')}</select></label>`:`<p class="gnone">No sheets yet. Open or paste data in any program, or use “Make data from a formula”.</p>`;
+   if(t==='col'){const cs=colsOf(v.sheet);return `<label for="${id}">${l}<select id="${id}" data-f="${k}">${cs.map(c=>`<option${c===v[k]?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`}
+   if(t==='cols'){const cs=colsOf(v.sheet);return `<fieldset><legend>${l}</legend>${cs.map(c=>`<label class="gchk"><input type="checkbox" data-f="${k}" value="${esc(c)}"${v[k].includes(c)?' checked':''}> ${esc(c)}</label>`).join('')}</fieldset>`}
+   if(t==='sel')return `<label for="${id}">${l}<select id="${id}" data-f="${k}">${o.map(c=>`<option${c===v[k]?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`;
+   if(t==='chk')return `<label class="gchk"><input type="checkbox" id="${id}" data-f="${k}"${v[k]?' checked':''}> ${l}</label>`;
+   return `<label for="${id}">${l}<input id="${id}" data-f="${k}" value="${esc(v[k])}" spellcheck="false"${t==='num'?' inputmode="decimal"':''}></label>`};
+  return `<button class="gback" data-back="1">← All recipes</button><h3>${esc(r.t)}</h3><p class="gdoc">${esc(r.d)}</p><div class="gform">${needSheet?`<p class="gnone">No sheets yet. Open or paste data in any program, or start with a formula.</p><div class="gbtn"><button data-rec="gen">Make data from a formula</button></div>`:r.f.map(fld).join('')}</div>
+   ${needSheet?'':`<pre class="gcode" id="gcode">${esc(r.code(v))}</pre><div class="gbtn"><button class="pri" data-go="run">Insert and run</button><button data-go="ins">Insert cell</button><button data-go="copy">Copy</button></div>`}`}
+ const qq=gQ.toLowerCase();const list=RECIPES.filter(r=>!qq||(r.t+' '+r.d).toLowerCase().includes(qq));
+ const also=qq?DOC.filter(d=>(d[0]+' '+d[2]).toLowerCase().includes(qq)).slice(0,4):[];
+ return `<div class="grecs">${list.map(r=>`<button class="grec" data-rec="${r.id}"><b>${esc(r.t)}</b><small>${esc(r.d)}</small></button>`).join('')}</div>${also.length?`<p class="gsub">Commands</p>${also.map(d=>`<button class="grec" data-cmd="${esc(d[0])}"><b>${esc(d[1])}</b><small>${esc(d[2])}</small></button>`).join('')}`:''}${!list.length&&!also.length?'<p class="gnone">Nothing matches.</p>':''}`}
+function recVals(r,sheets){const v=GV[r.id]||(GV[r.id]={});if(!v.sheet||!sheets.includes(v.sheet))v.sheet=lastSheet&&sheets.includes(lastSheet)?lastSheet:guessSheet();const cs=colsOf(v.sheet),nc=numColsOf(v.sheet);
+ const colF=r.f.filter(f=>f[2]==='col').map(f=>f[0]);colF.forEach((k,i)=>{if(!cs.includes(v[k]))v[k]=nc[i]??nc[nc.length-1]??cs[i]??cs[0]??''});
+ r.f.forEach(([k,,t,o])=>{if(t==='cols'&&(!Array.isArray(v[k])||!v[k].every(c=>cs.includes(c))))v[k]=nc.slice(0,4);if(t==='sel'&&!o.includes(v[k]))v[k]=o[0];if((t==='num'||t==='text'||t==='chk')&&v[k]===undefined)v[k]=o});return v}
+function renderGuide(){const b=$('gbody');if(!b)return;b.innerHTML=guideHTML();document.querySelectorAll('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.gt===gTab))}
+function addCell(src,runIt){const i=cells.length&&!cells[cells.length-1].src.trim()?cells.length-1:cells.length;if(i===cells.length)cells.push({t:'py',src});else cells[i]={t:'py',src};render();persistNb();
+ const el=$('cells').children[i];el&&el.scrollIntoView({behavior:'smooth',block:'center'});if(runIt)run(i);else el&&el.querySelector('textarea')?.focus()}
+let lastTA=null;$('cells').addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA')lastTA=e.target});
+function insertAtCursor(txt){const t=lastTA&&document.contains(lastTA)?lastTA:null;if(!t){addCell(txt,false);return}const s=t.selectionStart,pre=t.value.slice(0,s);const lead=pre&&!pre.endsWith('\n')?'\n':'';t.setRangeText(lead+txt,s,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}
+function initGuide(){const g=$('guide');
+ g.addEventListener('input',e=>{if(e.target.id==='gq'){gQ=e.target.value;if(gRec&&gQ)gRec=null;renderGuide();return}const f=e.target.dataset.f;if(f&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){GV[gRec][f]=e.target.value;$('gcode').textContent=RECIPES.find(x=>x.id===gRec).code(GV[gRec])}});
+ g.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||!gRec)return;const v=GV[gRec];if(e.target.type==='checkbox'&&e.target.value&&e.target.value!=='on'){v[f]=[...g.querySelectorAll(`input[data-f="${f}"]:checked`)].map(x=>x.value)}else if(e.target.type==='checkbox')v[f]=e.target.checked;else v[f]=e.target.value;
+  if(f==='sheet'){lastSheet=v.sheet;renderGuide()}else{const c=$('gcode');if(c)c.textContent=RECIPES.find(x=>x.id===gRec).code(v)}});
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gt){gTab=b.dataset.gt;gRec=null;renderGuide();return}
+  if(b.dataset.rec){gRec=b.dataset.rec;renderGuide();g.querySelector('#gbody select,#gbody input')?.focus();return}
+  if(b.dataset.cmd){gTab='cmds';gQ=b.dataset.cmd;$('gq').value=gQ;renderGuide();return}
+  if(b.dataset.back){gRec=null;renderGuide();return}
+  if(b.dataset.go){const code=RECIPES.find(x=>x.id===gRec).code(GV[gRec]);if(b.dataset.go==='copy'){navigator.clipboard?.writeText(code).then(()=>note('Copied the code.'),()=>note('Copying was blocked; select the code instead.'));return}addCell(code,b.dataset.go==='run');note(b.dataset.go==='run'?'Inserted and running. Python loads on first use.':'Inserted a new cell. Edit it, then press Shift+Enter.');return}
+  if(b.dataset.ins){insertAtCursor(DOCN.get(b.dataset.ins)[3]);return}
+  if(b.dataset.try){const d=DOCN.get(b.dataset.try);const pre=/np\./.test(d[3])&&!/^import numpy/.test(d[3])?'import numpy as np\n':'';const imp=(/from scipy[^\n]*/.exec(d[2])||[''])[0];const ex=d[3].includes('studio.get("Book1/Sheet1")')&&studio.sheets().length?d[3].replace('Book1/Sheet1',guessSheet()):d[3];
+   const body=/^[\w.]+\(.*\)$/.test(ex)&&!/^print|^studio\.(put|plot|table|plot_many)/.test(ex)?`print(${ex})`:ex;addCell(pre+(imp?imp+'\n':'')+body,true);return}});
+ $('gtoggle').onclick=()=>{const on=document.body.classList.toggle('gon');$('gtoggle').setAttribute('aria-pressed',on);try{localStorage.setItem('plot-studio-nb-guide',on?'1':'0')}catch(e){}};
+ let on=true;try{on=localStorage.getItem('plot-studio-nb-guide')!=='0'}catch(e){}document.body.classList.toggle('gon',on);$('gtoggle').setAttribute('aria-pressed',on);renderGuide()}
+/* ---------- autocomplete and signature help in code cells ---------- */
+const ac=document.createElement('div');ac.className='nbac';ac.setAttribute('role','listbox');ac.hidden=true;document.body.appendChild(ac);let acItems=[],acI=0,acT=null,acTok='';
+function caretXY(t){const s=getComputedStyle(t),m=document.createElement('div');['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','paddingBottom','borderTopWidth','borderLeftWidth','borderRightWidth','boxSizing','tabSize'].forEach(p=>m.style[p]=s[p]);
+ Object.assign(m.style,{position:'absolute',visibility:'hidden',whiteSpace:'pre-wrap',wordWrap:'break-word',width:t.offsetWidth+'px',top:'0',left:'-9999px'});m.textContent=t.value.slice(0,t.selectionStart);const sp=document.createElement('span');sp.textContent='​';m.appendChild(sp);document.body.appendChild(m);
+ const r=t.getBoundingClientRect(),x=r.left+scrollX+sp.offsetLeft-t.scrollLeft,y=r.top+scrollY+sp.offsetTop-t.scrollTop+(parseFloat(s.lineHeight)||20);m.remove();return {x,y}}
+function varSheet(src,v){const m=new RegExp('\\b'+v+'\\s*=\\s*studio\\.get\\(\\s*["\']([^"\']+)["\']').exec(src);return m&&m[1]}
+function suggest(t){const pre=t.value.slice(0,t.selectionStart);const src=t.closest('.cell')&&cells[+t.closest('.cell').dataset.i];if(src&&src.t==='md')return null;
+ let m=/studio\.get\(\s*(["'])([^"']*)$/.exec(pre);if(m)return {tok:m[2],items:studio.sheets().filter(s=>s.toLowerCase().includes(m[2].toLowerCase())).map(s=>({label:s,ins:s+m[1]+')',doc:colsOf(s).slice(0,6).join(', ')+(colsOf(s).length>6?'…':'')}))};
+ m=/\b(\w+)\[\s*(["'])([^"']*)$/.exec(pre);if(m){let sh=varSheet(t.value,m[1]);if(!sh)for(const c of cells){sh=varSheet(c.src||'',m[1]);if(sh)break}if(sh)return {tok:m[3],items:colsOf(sh).filter(c=>c.toLowerCase().includes(m[3].toLowerCase())).map(c=>({label:c,ins:c+m[2]+']',doc:'column of '+sh}))}}
+ m=/([A-Za-z_][\w.]*)$/.exec(pre);if(!m||m[1].length<2&&!m[1].endsWith('.'))return null;const tok=m[1],tl=tok.replace(/^numpy\./,'np.').replace(/^pandas\./,'pd.').toLowerCase();
+ const items=DOC.filter(d=>{const n=d[0].toLowerCase();return n!==tl&&(n.startsWith(tl)||(!tl.includes('.')&&lastName(n).startsWith(tl)&&!n.startsWith('import')&&!n.startsWith('from')))}).slice(0,9).map(d=>{const isFn=/\(/.test(d[1])&&!/^(import|from)/.test(d[0]);const name=d[0].toLowerCase().startsWith(tl)?d[0]:lastName(d[0]);return {label:d[1],ins:name+(isFn?'(':''),doc:d[2],name}});
+ return items.length?{tok,items}:null}
+function showAC(t){const s=suggest(t);if(!s){hideAC();return}acItems=s.items;acI=0;acT=t;acTok=s.tok;const p=caretXY(t);
+ ac.innerHTML=acItems.map((it,i)=>`<div class="aci${i===acI?' on':''}" role="option" data-i="${i}" aria-selected="${i===acI}"><b>${esc(it.label)}</b><small>${esc(it.doc||'')}</small></div>`).join('')+'<div class="acf">Tab or Enter to insert · Esc to close</div>';ac.hidden=false;
+ ac.style.left=Math.min(p.x,scrollX+innerWidth-430)+'px';ac.style.top=p.y+'px'}
+function hideAC(){ac.hidden=true;acT=null}
+function pickAC(i){const it=acItems[i];if(!it||!acT)return;const t=acT,s=t.selectionStart;const after=t.value.slice(s);let ins=it.ins;if(ins.endsWith('(')&&after.startsWith('('))ins=ins.slice(0,-1);if(/[)\]]$/.test(ins)&&after.startsWith(ins.slice(-2,-1)))ins=ins.slice(0,-2);
+ t.setRangeText(ins,s-acTok.length,s,'end');hideAC();t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();sigHelp(t)}
+ac.addEventListener('mousedown',e=>{const d=e.target.closest('.aci');if(d){e.preventDefault();pickAC(+d.dataset.i)}});
+function sigHelp(t){const cell=t.closest('.cell');if(!cell)return;let h=cell.querySelector('.sig');const pre=t.value.slice(0,t.selectionStart);let d=0,k=pre.length-1,fn=null;
+ for(;k>=0&&pre.length-k<800;k--){const c=pre[k];if(c===')'||c===']')d++;else if(c==='('||c==='['){if(d===0){if(c==='('){const m=/([A-Za-z_][\w.]*)\s*$/.exec(pre.slice(0,k));fn=m&&m[1]}break}d--}else if(c==='\n'&&d===0&&!/[,(\[]\s*$/.test(pre.slice(0,k)))break}
+ const doc=fn&&(DOCN.get(fn.replace(/^numpy\./,'np.'))||DOC.find(x=>lastName(x[0])===lastName(fn)&&/\(/.test(x[1])));
+ if(!doc){if(h)h.hidden=true;return}if(!h){h=document.createElement('div');h.className='sig';t.after(h)}const argn=(pre.slice(k+1).match(/,/g)||[]).length;
+ const sig=doc[1].replace(/\(([^)]*)\)/,(all,args)=>'('+args.split(/,(?![^(\[{]*[)\]}])/).map((a,i)=>i===argn?`<u>${esc(a.trim())}</u>`:esc(a.trim())).join(', ')+')');h.hidden=false;h.innerHTML=`<code>${sig}</code> ${esc(doc[2])} <button class="lnk" data-help="${esc(doc[0])}">More</button>`}
+$('cells').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const c=cells[+t.closest('.cell').dataset.i];if(c&&c.t==='md'){hideAC();return}if(e.inputType&&/^delete/.test(e.inputType)&&ac.hidden){sigHelp(t);return}showAC(t);sigHelp(t)});
+$('cells').addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){gTab='cmds';gRec=null;gQ=b.dataset.help;$('gq').value=gQ;document.body.classList.add('gon');renderGuide();return}if(e.target.tagName==='TEXTAREA')sigHelp(e.target)});
+$('cells').addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;
+ if(e.key===' '&&(e.ctrlKey||e.metaKey)){e.preventDefault();showAC(t);return}
+ if(!ac.hidden&&acT===t){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();acI=(acI+(e.key==='ArrowDown'?1:acItems.length-1))%acItems.length;ac.querySelectorAll('.aci').forEach((x,i)=>{x.classList.toggle('on',i===acI);x.setAttribute('aria-selected',i===acI)});return}
+  if((e.key==='Enter'&&!e.shiftKey)||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();pickAC(acI);return}if(e.key==='Escape'){e.preventDefault();hideAC();return}}
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key))setTimeout(()=>{hideAC();sigHelp(t)},0)},true);
+$('cells').addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')setTimeout(()=>{if(document.activeElement!==acT)hideAC()},120)});
+addEventListener('scroll',()=>{if(!ac.hidden&&acT){const p=caretXY(acT);ac.style.left=Math.min(p.x,scrollX+innerWidth-430)+'px';ac.style.top=p.y+'px'}},{passive:true});
+
+render();initGuide();
+}
+</script>
+</body>
+</html>

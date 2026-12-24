@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot Studio</title>
+<meta name="claude:search" content="Plot Studio hub: the launcher for seven connected plotting, math and data-analysis programs, Studio, Sheets, Lab, Classic, Notebook, Math and Calculator, that share one project. Pick a program from its window preview, see what the shared project holds, continue where you left off or save a backup. Claret and white, like a desktop suite's start screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17131a);--ink:light-dark(#1d1a1f,#efe9ea);--mute:light-dark(#625b63,#b5abb2);--line:light-dark(#e6dfe2,#352c36);--card:light-dark(#faf7f8,#211b24);
+ --cl:#6e1d3a;--cl2:light-dark(#6e1d3a,#c9567c);--gold:#c08a2e;--onc:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--cl);color:var(--onc);padding:28px max(4vw,16px) 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(38px,5vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+header p{margin:8px 0 0;max-width:62ch;opacity:.88}
+.cont{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgb(255 255 255/.55);background:transparent;color:inherit;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:#fff;color:var(--cl);border-color:#fff}
+.btn:focus-visible,.app:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;padding-bottom:34px}
+.app{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:12px;text-decoration:none;overflow:hidden;box-shadow:0 14px 34px rgb(30 0 15/.28);transition:transform .18s}
+.app:hover{transform:translateY(-3px)}
+.shot{aspect-ratio:16/10;display:block;width:100%;border-bottom:1px solid var(--line)}
+.app div{padding:14px 16px 18px}
+.app h2{margin:0;font:700 26px/1.1 'Cormorant Garamond',Georgia,serif}
+.app p{margin:6px 0 10px;color:var(--mute);font-size:14.5px}
+.app span{font-weight:600;color:var(--cl2);font-size:14.5px}
+.app.last{outline:3px solid var(--gold)}
+main{padding:34px max(4vw,16px) 48px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+h3{font:700 28px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:4px 0 14px}
+.stats b{display:block;font:700 40px/1 'Cormorant Garamond',Georgia,serif;color:var(--cl2)}
+.stats small{color:var(--mute);font-size:13px}
+.books{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.books li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.books li small{color:var(--mute);white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts .btn{border-color:var(--line);color:var(--ink)}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--card);border-radius:10px}
+.flow i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cl);color:#fff;font-weight:600}
+.flow p{margin:0;font-size:15px}
+#note{color:var(--mute);font-size:14px;min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:16px max(4vw,16px);color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>Plot Studio</h1>
+ <p>Five programs for data, graphs and analysis, working on one shared project. Open a workbook in Sheets, fit it in Lab, script it in the Notebook, polish the figure in Studio: every change is there in the others.</p>
+ <div class="cont" id="cont"></div>
+ <nav class="apps" id="apps" aria-label="Programs"></nav>
+</div></header>
+<main><div class="wrap grid2">
+ <section aria-labelledby="ph">
+  <h3 id="ph">The shared project</h3>
+  <div class="stats" id="stats"></div>
+  <ul class="books" id="books"></ul>
+  <div class="acts"><button class="btn" id="backup">Save a backup of the project</button></div>
+  <p id="note" aria-live="polite"></p>
+ </section>
+ <section aria-labelledby="hh">
+  <h3 id="hh">How the programs connect</h3>
+  <div class="flow">
+   <div><i>1</i><p>All seven programs read and write the same project, kept in this browser. Switch with the Program list or the Hub button in any of them.</p></div>
+   <div><i>2</i><p>Each program keeps its own look, menus and template set. A graph keeps the style it was made with until you press Match chart style.</p></div>
+   <div><i>3</i><p>Save project in any program, or the backup here, writes everything to one file. Open file in any program brings it back.</p></div>
+  </div>
+ </section>
+</div></main>
+<footer><div class="wrap">Plot Studio opens Origin (.opj, .opju), Excel, CSV, JSON, SQLite, HDF5, netCDF-4 and FITS files, and exports PNG, SVG, TIFF, PDF, PowerPoint, Excel, CSV, SQL and LaTeX.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='plot-studio-v3';
+const W=(bar,body)=>`<svg class="shot" viewBox="0 0 320 200" role="img" aria-hidden="true"><rect width="320" height="200" fill="var(--card)"/>${bar}${body}</svg>`;
+const curve=(x0,y0,w,h,c)=>`<path d="M${x0} ${y0+h*.8} C${x0+w*.25} ${y0+h*.75} ${x0+w*.35} ${y0+h*.1} ${x0+w*.5} ${y0+h*.12} S${x0+w*.7} ${y0+h*.7} ${x0+w} ${y0+h*.55}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+const rows=(x,y,w,n,h)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*h}" width="${w}" height="${h}" fill="none" stroke="var(--line)"/>`).join('');
+const APPS=[
+ {k:'studio',n:'Studio',d:'Graphs first: 51 templates, a design layer, automatic curve fitting and a figure check.',
+  s:W(`<rect width="320" height="34" fill="#6e1d3a"/><text x="14" y="23" fill="#fff" font-family="Georgia" font-size="15" font-weight="700">Plot Studio</text>`,
+   `<rect x="12" y="46" width="70" height="142" rx="6" fill="var(--bg)" stroke="var(--line)"/>${rows(18,56,58,6,14)}<rect x="92" y="46" width="216" height="142" rx="6" fill="var(--bg)" stroke="var(--line)"/><path d="M108 66V174H296" fill="none" stroke="var(--mute)"/>${curve(110,70,182,96,'#6e1d3a')}${[120,140,160,180,200,220,240,260,280].map((x,i)=>`<circle cx="${x}" cy="${[150,128,92,84,100,124,140,132,124][i]}" r="3.2" fill="#2f4a63"/>`).join('')}`)},
+ {k:'sheet',n:'Sheets',d:'A spreadsheet with a ribbon: 242 Excel functions, AutoSum, recommended charts and workbook export.',
+  s:W(`<rect width="320" height="22" fill="#217346"/><rect y="22" width="320" height="24" fill="var(--bg)" stroke="var(--line)"/>${['Home','Insert','Formulas','Data'].map((t,i)=>`<text x="${12+i*52}" y="16" fill="#fff" font-family="Arial" font-size="10">${t}</text>`).join('')}${[0,1,2,3,4,5].map(i=>`<rect x="${12+i*30}" y="27" width="22" height="14" rx="2" fill="#217346" opacity=".${3+i%3}"/>`).join('')}`,
+   `${rows(12,54,140,9,15)}<path d="M52 54V189M92 54V189" stroke="var(--line)"/><rect x="164" y="54" width="144" height="134" fill="var(--bg)" stroke="var(--line)"/>${[0,1,2,3,4].map(i=>`<rect x="${180+i*24}" y="${170-[50,80,62,98,72][i]}" width="14" height="${[50,80,62,98,72][i]}" fill="#4472c4"/>`).join('')}<path d="M174 170H300" stroke="var(--mute)"/>`)},
+ {k:'lab',n:'Lab',d:'A scientific workbench with menus and windows: fitting, signal processing, statistics and publication graphs.',
+  s:W(`<rect width="320" height="20" fill="var(--bg)" stroke="var(--line)"/>${['File','Edit','Plot','Analysis','Statistics','Tools'].map((t,i)=>`<text x="${10+i*46}" y="14" fill="var(--ink)" font-family="Arial" font-size="9.5">${t}</text>`).join('')}`,
+   `<rect x="10" y="30" width="120" height="160" fill="var(--bg)" stroke="#3a5f8f"/><rect x="10" y="30" width="120" height="14" fill="#3a5f8f"/><text x="15" y="41" fill="#fff" font-family="Arial" font-size="8.5">Book1 — Sheet1</text>${rows(14,48,112,9,15)}<rect x="140" y="30" width="170" height="160" fill="var(--bg)" stroke="#3a5f8f"/><rect x="140" y="30" width="170" height="14" fill="#3a5f8f"/><text x="145" y="41" fill="#fff" font-family="Arial" font-size="8.5">Graph1</text><rect x="158" y="56" width="138" height="112" fill="none" stroke="var(--ink)"/>${curve(160,60,134,104,'#c0392b')}${[170,186,202,218,234,250,266,282].map((x,i)=>`<rect x="${x-2.5}" y="${[150,132,92,74,96,126,140,128][i]-2.5}" width="5" height="5" fill="#000"/>`).join('')}`)},
+ {k:'notebook',n:'Notebook',d:'Python and JavaScript cells that read and write the project sheets, with inline charts, LaTeX notes and Jupyter files.',
+  s:W(`<rect width="320" height="30" fill="#6e1d3a"/><text x="14" y="20" fill="#fff" font-family="Georgia" font-size="13" font-weight="700">Notebook</text>`,
+   `${[0,1,2].map(i=>`<rect x="14" y="${42+i*50}" width="4" height="40" fill="${i===2?'#c08a2e':'#6e1d3a'}"/><rect x="24" y="${42+i*50}" width="${i===1?150:284}" height="${i===1?40:22}" rx="4" fill="var(--bg)" stroke="var(--line)"/>`).join('')}<text x="32" y="57" font-family="monospace" font-size="10" fill="var(--ink)">import numpy as np</text><text x="32" y="107" font-family="monospace" font-size="10" fill="var(--ink)">studio.get("Book1")</text><path d="M190 124 C210 124 216 84 236 84 S262 120 300 112" fill="none" stroke="#6e1d3a" stroke-width="2.2"/><text x="32" y="157" font-family="monospace" font-size="10" fill="var(--ink)">studio.put("Fit", result)</text>`)},
+ {k:'math',n:'Math',d:'A math console in Wolfram, MATLAB or MuPAD style: exact algebra, calculus, equations, matrices, ODEs and 3D plots.',
+  s:W(`<rect width="320" height="30" fill="#6e1d3a"/><text x="14" y="20" fill="#fff" font-family="Georgia" font-size="13" font-weight="700">Math</text>`,
+   `<text x="14" y="54" font-family="monospace" font-size="9.5" fill="var(--mute)">In[1]:=</text><text x="62" y="54" font-family="monospace" font-size="10" fill="var(--ink)">Integrate[x^2 Sin[x], x]</text><text x="14" y="76" font-family="monospace" font-size="9.5" fill="var(--mute)">Out[1]=</text><text x="62" y="77" font-family="Georgia" font-style="italic" font-size="12" fill="var(--ink)">2x sin x − (x²−2) cos x</text><text x="14" y="102" font-family="monospace" font-size="9.5" fill="var(--mute)">In[2]:=</text><text x="62" y="102" font-family="monospace" font-size="10" fill="var(--ink)">plot3d(sin(x)*cos(y))</text>${[0,1,2,3,4,5,6].map(i=>`<path d="M${70+i*10} ${178-i*6} Q${130+i*10} ${120-i*4+(i%2)*14} ${200+i*10} ${170-i*6}" fill="none" stroke="${['#440154','#443983','#31688e','#21918c','#35b779','#90d743','#fde725'][i]}" stroke-width="2"/>`).join('')}<rect x="236" y="112" width="72" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/>${['Algebra','Calculus','Matrices','Plots'].map((t,i)=>`<text x="244" y="${130+i*16}" font-family="Arial" font-size="9" fill="${i===1?'#6e1d3a':'var(--mute)'}">${t}</text>`).join('')}`)},
+ {k:'calculator',n:'Calculator',d:'A scientific calculator with memory, angle modes and fractions, beside a live graph with trace, zeros, extrema and integrals.',
+  s:W(`<rect width="320" height="30" fill="#6e1d3a"/><text x="14" y="20" fill="#fff" font-family="Georgia" font-size="13" font-weight="700">Calculator</text>`,
+   `<rect x="12" y="40" width="112" height="150" rx="12" fill="#2a2129"/><rect x="20" y="48" width="96" height="30" rx="5" fill="#eef0e6"/><text x="110" y="70" text-anchor="end" font-family="monospace" font-size="13" fill="#1d2a22">0.5</text>${Array.from({length:20},(_,i)=>`<rect x="${21+(i%5)*19}" y="${86+Math.floor(i/5)*25}" width="15" height="19" rx="4" fill="${i===19?'#c08a2e':i%5>2&&i>4?'#8a2b4c':i<5?'#4b3e50':'#f7f3f5'}"/>`).join('')}<rect x="136" y="40" width="172" height="150" rx="8" fill="var(--bg)" stroke="var(--line)"/><path d="M136 115H308M222 40V190" stroke="var(--mute)"/><path d="M140 115 C156 70 172 70 188 115 S220 160 236 115 S268 70 284 115 S300 150 306 130" fill="none" stroke="#0072B2" stroke-width="2.4"/><path d="M150 58 Q222 190 296 58" fill="none" stroke="#D55E00" stroke-width="2.4"/><circle cx="184" cy="86" r="4" fill="#fff" stroke="#0072B2" stroke-width="2"/>`)},
+ {k:'classic',n:'Classic',d:'A compact plotting program in the old desktop manner: data windows, a plot gallery and quick curve fits.',
+  s:W(`<rect width="320" height="20" fill="#d9d9d9"/>${['File','Data','Functions','Gallery','Curve fit'].map((t,i)=>`<text x="${10+i*56}" y="14" fill="#111" font-family="Arial" font-size="9.5">${t}</text>`).join('')}`,
+   `<rect x="10" y="30" width="110" height="160" fill="#fff" stroke="#888"/><rect x="10" y="30" width="110" height="13" fill="#bfbfbf"/>${rows(13,46,104,9,15)}<rect x="132" y="30" width="178" height="160" fill="#fff" stroke="#888"/><rect x="132" y="30" width="178" height="13" fill="#bfbfbf"/><rect x="150" y="54" width="144" height="116" fill="none" stroke="#000"/>${[0,1,2,3,4,5].map(i=>`<rect x="${160+i*22}" y="${168-[40,66,52,88,74,96][i]}" width="12" height="${[40,66,52,88,74,96][i]}" fill="#fff" stroke="#000"/>`).join('')}<path d="M158 150L290 80" stroke="#000" stroke-dasharray="4 3"/>`)}];
+let P=null;try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+let last='';try{last=localStorage.getItem('plot-studio-last')||''}catch(e){}
+const nm=k=>(APPS.find(a=>a.k===k)||{}).n;
+$('apps').innerHTML=APPS.map(a=>`<a class="app${a.k===last?' last':''}" href="${a.k}.html">${a.s}<div><h2>${a.n}</h2><p>${esc(a.d)}</p><span>${a.k===last?'Continue in '+a.n:'Open '+a.n}</span></div></a>`).join('');
+$('cont').innerHTML=last&&nm(last)?`<a class="btn pri" href="${last}.html">Continue in ${nm(last)}</a>`:`<a class="btn pri" href="sheet.html">Start with a spreadsheet</a><a class="btn" href="lab.html">Start in the Lab</a>`;
+const used=c=>(c.v||[]).filter(v=>v!==null&&v!==undefined&&v!=='').length;
+if(P&&Array.isArray(P.sheets)){const books=P.books||[],sh=P.sheets,notes=(P.notes||[]).length,vals=sh.reduce((s,x)=>s+(x.cols||[]).reduce((a,c)=>a+used(c),0),0);
+ $('stats').innerHTML=[[books.length,'workbooks'],[sh.length,'sheets'],[vals.toLocaleString(),'values'],[notes,'notes']].map(([v,l])=>`<div><b>${esc(v)}</b><small>${l}</small></div>`).join('');
+ $('books').innerHTML=books.slice(0,8).map(b=>{const s=sh.filter(x=>x.bid===b.id);return `<li><span>${esc(b.name)}</span><small>${s.length} sheet${s.length===1?'':'s'} · ${esc(s.map(x=>x.name).slice(0,3).join(', '))}${s.length>3?'…':''}</small></li>`}).join('')+(books.length>8?`<li><span>and ${books.length-8} more workbooks</span><small></small></li>`:'')}
+else{$('stats').innerHTML='<div><b>New</b><small>nothing saved yet</small></div>';$('books').innerHTML='<li><span>Open any program to start. Your work is kept in this browser and shared by every program.</span><small></small></li>';$('backup').disabled=true}
+let dl=null;window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{});
+$('backup').onclick=async()=>{if(!P)return;const s=JSON.stringify({app:'Plot Studio',version:3,books:P.books,folders:P.folders||[],sheets:P.sheets,notes:P.notes||[],cur:P.cur||0},null,1);
+ if(!dl){$('note').textContent='Saving files is not available in this view. Use Save project inside any program instead.';return}
+ try{await dl.save({filename:'Plot Studio project.json',data:s});$('note').textContent='Backup saved. Open it with Open file in any program.'}catch(e){$('note').textContent=e&&e.code==='declined'?'Save cancelled.':'The backup could not be saved.'}};
+}
+</script>
+</body>
+</html>

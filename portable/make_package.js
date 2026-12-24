@@ -44,9 +44,8 @@ if (mode === 'artifact') { console.log('start page for artifacts written'); proc
 
 /* ---- the apps themselves ---- */
 for (const a of apps) {
-  const src = path.join(root, 'apps', a.id, 'index.html');
-  fs.mkdirSync(path.join(out, a.id), { recursive: true });
-  fs.copyFileSync(src, path.join(out, a.id, 'index.html'));
+  // copy the whole app folder: some apps (Plot Studio) are several linked HTML files
+  fs.cpSync(path.join(root, 'apps', a.id), path.join(out, a.id), { recursive: true });
 }
 if (mode === 'site') { console.log(`website with ${apps.length} app(s) written to ${out}`); process.exit(0); }
 
