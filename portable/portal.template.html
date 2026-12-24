@@ -4,82 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MolSketch &amp; StickerLab</title>
-<meta name="claude:search" content="Start page for MolSketch, a chemical drawing app, and StickerLab, a science sticker studio. Click a big button to open either app in the browser, or download the Windows, Mac and Linux versions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Start page for MolSketch, a chemical drawing workbench, and StickerLab, a science sticker studio, on a dark cover page with a caffeine molecule. Click a card to open either app in the browser, or download the Windows, Mac and Linux versions.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f172a,#e2e8f0);--soft:light-dark(#475569,#94a3b8);--teal:#0f766e;--teal2:light-dark(#ccfbf1,#134e4a);--violet:#7047f6;--violet2:light-dark(#ede9fe,#2e1f6b);--line:light-dark(#e2e8f0,#1e293b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:'Red Hat Display',system-ui,sans-serif;line-height:1.05;margin:0}
+html,body{margin:0}
+body{min-height:100vh;color:#eef2f8;font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip;background:radial-gradient(1100px 600px at 85% -10%,#3b2a7a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0f4c5c 0%,transparent 55%),linear-gradient(160deg,#0b1020 0%,#121a33 55%,#0b1324 100%)}
+html{background:#0b1020}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--teal);color:#fff;padding:34px 0 120px}
-header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-header h1{font-size:clamp(34px,6vw,52px);font-weight:900}
-header p{margin:10px 0 0;font-size:17px;max-width:640px;opacity:.92}
-.credit{font-size:14px;opacity:.85;text-align:right}
+.cv-bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.cv-grid{position:absolute;inset:0;width:100%;height:100%}
+.cv-flask{position:absolute;right:3%;bottom:12%;width:150px;animation:cvfloat 9s ease-in-out infinite}
+@keyframes cvfloat{50%{transform:translateY(14px) rotate(4deg)}}
+.cv-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:46px 28px 30px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+.cv-top{display:flex;gap:8px;flex-wrap:wrap}
+.cv-badge{font-size:12px;letter-spacing:.3px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.cv-badge.ghost{background:transparent;color:#aab4c8}
+.cv-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center}
+.cv-title{font-size:clamp(48px,8.5vw,100px);font-weight:800;letter-spacing:-2px;line-height:.95;margin:18px 0 14px;position:relative;display:inline-block}
+.cv-title .jo{background:linear-gradient(to bottom right,#ce1126 49.5%,transparent 50%) left top/.78em 50% no-repeat,linear-gradient(to top right,#ce1126 49.5%,transparent 50%) left bottom/.78em 50% no-repeat,linear-gradient(180deg,#000 0 46%,#fff 46% 70%,#007a3d 70% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.cv-title .jo-mark{position:absolute;right:-.38em;top:.02em;width:.3em;height:.3em}
+.jo-star{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 0 6px rgba(206,17,38,.9));animation:jostar 6s ease-in-out infinite}
+@keyframes jostar{50%{transform:rotate(25.7deg)}}
+.cv-amp[hidden]{display:none}
+.cv-amp{display:block;font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:-.5px;color:#c9b8ff;margin:-4px 0 12px}
+.cv-sub{font-size:clamp(16px,2vw,20px);color:#c4cde0;max-width:640px;margin:0}
+.cv-molart{width:100%;height:260px}
+@media (max-width:860px){.cv-hero{grid-template-columns:1fr}.cv-molart{height:190px}.cv-flask{opacity:.35}}
 </style>
-<header><div class="wrap">
-  <div class="top"><h1>Draw chemistry.<br>Make it stick.</h1><div class="credit">Prof. Dr. Murad A. AlDamen<br>Department of Chemistry · The University of Jordan</div></div>
-  <p>Two apps that run in your browser. Click one to open it. Nothing to install, and it works offline.</p>
-</div></header>
+<div class="cv-bg" aria-hidden="true"><svg class="cv-grid" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><pattern id="cvg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs><rect width="1200" height="800" fill="url(#cvg)"/></svg>
+<svg class="cv-flask" viewBox="0 0 120 170"><g fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-linejoin="round"><path d="M48 6V60L14 140Q10 156 26 156H94Q110 156 106 140L72 60V6M42 6H78"/><path d="M28 120H92" stroke-dasharray="6 6"/></g><path d="M22 128H98L104 142Q106 152 94 152H26Q14 152 16 142Z" fill="rgba(124,196,255,.18)"/></svg></div>
+<div class="cv-wrap">
+  <div class="cv-top"><span class="cv-badge">The University of Jordan · Department of Chemistry</span><span class="cv-badge ghost">v2.1 · 2026</span></div>
+  <div class="cv-hero"><div><h1 class="cv-title" aria-label="MolSketch">Mol<span class="jo">Sketch</span><span class="jo-mark"><svg class="jo-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 59.5,30.2 89.1,18.8 71.4,45.1 98.7,61.1 67.2,63.7 71.7,95.0 50.0,72.0 28.3,95.0 32.8,63.7 1.3,61.1 28.6,45.1 10.9,18.8 40.5,30.2"/></svg></span></h1>
+    <span class="cv-amp" {SLHIDE_AMP}>&amp; StickerLab</span>
+    <p class="cv-sub">Draw a structure, see it in 3D, set up the bench, read your lab images and turn chemistry into stickers. Everything runs in the browser.</p></div>
+    <svg class="cv-molart" viewBox="-96 -82 222 164" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="-40.0" y1="0.0" x2="-24.5" y2="-26.8" stroke="#c9b8ff"/><line x1="-11.0" y1="-34.6" x2="20.0" y2="-34.6" stroke="#7cc4ff"/><line x1="20.0" y1="-34.6" x2="40.0" y2="0.0" stroke="#7cc4ff"/><line x1="40.0" y1="0.0" x2="20.0" y2="34.6" stroke="#7cc4ff"/><line x1="42.7" y1="7.3" x2="27.7" y2="33.3" stroke="#4cc38a"/><line x1="20.0" y1="34.6" x2="-11.0" y2="34.6" stroke="#7cc4ff"/><line x1="-24.5" y1="26.8" x2="-40.0" y2="0.0" stroke="#c9b8ff"/><line x1="40.0" y1="0.0" x2="70.3" y2="6.4" stroke="#7cc4ff"/><line x1="80.1" y1="17.3" x2="83.3" y2="48.1" stroke="#7cc4ff"/><line x1="83.3" y1="48.1" x2="55.0" y2="60.7" stroke="#7cc4ff"/><line x1="76.3" y1="44.6" x2="57.1" y2="53.2" stroke="#4cc38a"/><line x1="40.7" y1="57.7" x2="20.0" y2="34.6" stroke="#7cc4ff"/><line x1="-40.0" y1="0.0" x2="-64.0" y2="0.0" stroke="#7cc4ff"/><line x1="-45.0" y1="-6.0" x2="-59.0" y2="-6.0" stroke="#4cc38a"/><line x1="20.0" y1="-34.6" x2="32.0" y2="-55.4" stroke="#7cc4ff"/><line x1="27.7" y1="-36.0" x2="34.7" y2="-48.1" stroke="#4cc38a"/><line x1="-24.5" y1="-42.4" x2="-29.0" y2="-50.2" stroke="#4cc38a"/><line x1="-24.5" y1="42.4" x2="-29.0" y2="50.2" stroke="#4cc38a"/><line x1="85.8" y1="2.3" x2="91.0" y2="-2.4" stroke="#4cc38a"/></g><g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="-20.0" y="40.1" fill="#7cc4ff">N</text><text x="79.1" y="13.8" fill="#7cc4ff">N</text><text x="46.8" y="69.9" fill="#7cc4ff">N</text><text x="-20.0" y="-29.1" fill="#7cc4ff">N</text><text x="-74.0" y="5.5" fill="#ff7b7b">O</text><text x="37.0" y="-58.6" fill="#ff7b7b">O</text><text x="-37.0" y="-58.6" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text><text x="-37.0" y="69.6" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text><text x="104.4" y="-8.9" fill="#cbd5e1">CH<tspan font-size="10" dy="3">3</tspan></text></g></svg></div>
 
 <style>
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:-92px}
-.app{display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -22px rgba(15,23,42,.45);transition:transform .15s,box-shadow .15s}
-.app:hover,.app:focus-visible{transform:translateY(-3px);box-shadow:0 26px 50px -24px rgba(15,23,42,.55)}
-.app:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.pic{height:210px;display:grid;place-items:center}
-.app[hidden]{display:none}
-.ms .pic{background:var(--teal2)}.sl .pic{background:var(--violet2)}
-.pic svg{height:170px;width:auto}
-.body{padding:20px 24px 6px}
-.body h2{font-size:32px}
-.ms h2{color:var(--teal)}.sl h2{color:var(--violet)}
-@media (prefers-color-scheme:dark){.ms h2{color:#5eead4}.sl h2{color:#c4b5fd}}
-:root[data-theme=dark] .ms h2{color:#5eead4}:root[data-theme=dark] .sl h2{color:#c4b5fd}
-:root[data-theme=light] .ms h2{color:var(--teal)}:root[data-theme=light] .sl h2{color:var(--violet)}
-.body p{margin:8px 0 0;color:var(--soft)}
-.go{margin:18px 24px 24px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;color:#fff;font:700 19px 'Red Hat Display',sans-serif}
-.ms .go{background:var(--teal)}.sl .go{background:var(--violet)}
+.cv-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:6px}
+.cv-app{text-decoration:none;color:#eef2f8;padding:22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;transition:transform .2s,border-color .2s,background .2s;opacity:0;animation:cvup .6s ease-out forwards}
+.cv-app:nth-child(2){animation-delay:.15s}
+@keyframes cvup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cv-app:hover,.cv-app:focus-visible{transform:translateY(-3px);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cv-app:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cv-app[hidden]{display:none}
+.cv-app i{grid-row:span 3;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.cv-app i svg{width:30px;height:30px}
+.cv-app b{font-size:24px;color:var(--c);letter-spacing:-.3px}
+.cv-app span{font-size:14px;color:#aab4c8}
+.cv-app .cv-btn{justify-self:start;margin-top:10px;font-weight:700;font-size:16px;color:#0b1020;background:linear-gradient(90deg,var(--c),var(--c2));padding:12px 22px;border-radius:10px;box-shadow:0 8px 30px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .2s}
+.cv-app:hover .cv-btn{transform:translateX(3px)}
 </style>
-<main class="wrap">
-<section class="apps">
-  <a class="app ms" href="{MS}">
-    <div class="pic"><svg viewBox="0 0 240 170" aria-hidden="true"><g fill="none" stroke="#0f766e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M70 40l35 20v40l-35 20-35-20V60z"/><path d="M47 66v28M93 66v28"/><path d="M105 60l35-20 35 20v40"/><path d="M140 40v-22"/><path d="M175 100l30 17"/><path d="M144 46l25 14"/></g><text x="140" y="16" font-family="Red Hat Display,sans-serif" font-weight="900" font-size="22" fill="#dc2626" text-anchor="middle">O</text><text x="216" y="130" font-family="Red Hat Display,sans-serif" font-weight="900" font-size="22" fill="#2563eb" text-anchor="middle">N</text><g transform="translate(150 112)"><path d="M14 0h22v18l18 34q4 10-6 10H2q-10 0-6-10l18-34z" fill="#fff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/><path d="M4 48h42l-4-10H8z" fill="#2dd4bf"/></g></svg></div>
-    <div class="body"><h2>MolSketch</h2><p>Draw structures, reactions and lab apparatus. Includes 3D, spectra, orbitals, MO diagrams and a sticker tool with 10,000 chemistry stickers in 13 languages.</p></div>
-    <span class="go">Open MolSketch →</span>
-  </a>
-  <a class="app sl" href="{SL}" {SLHIDE}>
-    <div class="pic"><svg viewBox="0 0 240 170" aria-hidden="true"><g transform="rotate(-8 120 85)"><rect x="40" y="22" width="160" height="126" rx="30" fill="#fff" stroke="#fff" stroke-width="14"/><rect x="40" y="22" width="160" height="126" rx="30" fill="#ffe28c" stroke="#0f172a" stroke-width="5"/><path d="M98 44h44v14h-6v26l26 44q4 10-8 10H86q-12 0-8-10l26-44V58h-6z" fill="#e0f2fe" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/><path d="M90 112h60l12 22q2 4-4 4H82q-6 0-4-4z" fill="#ec4899"/><circle cx="108" cy="104" r="4" fill="#0f172a"/><circle cx="132" cy="104" r="4" fill="#0f172a"/><path d="M112 114q8 7 16 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/></g><path d="M206 18q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14z" fill="#7047f6"/></svg></div>
-    <div class="body"><h2>StickerLab</h2><p>A science sticker studio with 635 designs. Add holo and neon finishes, shapes, text and motion, then export sticker packs.</p></div>
-    <span class="go">Open StickerLab →</span>
-  </a>
-</section>
-</main>
+  <section class="cv-apps">
+    <a class="cv-app" href="{MS}" style="--c:#7cc4ff;--c2:#b48cf0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><path d="M12 3v4M19 15l3 2"/></svg></i><b>MolSketch</b><span>Draw structures, reactions and lab apparatus, with 3D, spectra, orbitals and MO diagrams. Includes a sticker tool with 10,000 chemistry stickers in 13 languages.</span><span class="cv-btn">Enter MolSketch →</span></a>
+    <a class="cv-app" href="{SL}" style="--c:#b48cf0;--c2:#f472b6" {SLHIDE}><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v10a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M8 13q4 4 8 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg></i><b>StickerLab</b><span>A science sticker studio with 635 designs. Add die-cut, holo and neon finishes, shapes, text and motion, then export sticker packs.</span><span class="cv-btn">Enter StickerLab →</span></a>
+  </section>
 
 <style>
-.more{margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.box{border-top:4px solid var(--teal);padding-top:12px}
-.box h3{margin:0 0 6px;font:700 18px 'Red Hat Display',sans-serif}
-.box p{margin:0;color:var(--soft);font-size:15px}
-.box a{color:var(--teal);font-weight:700}
-@media (prefers-color-scheme:dark){.box a{color:#5eead4}}
-footer{margin:48px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.cv-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.cv-more a,.cv-more div{text-decoration:none;color:#eef2f8;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.cv-more a:hover{border-color:var(--c)}
+.cv-more i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.cv-more i svg{width:20px;height:20px}
+.cv-more b{display:block;font-size:15px;color:var(--c)}
+.cv-more span{font-size:13px;color:#aab4c8}
+.cv-credit{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;font-size:13px;color:#aab4c8}
+.cv-credit b{color:#eef2f8;font-size:15px}
 </style>
-<section class="wrap more">
-  <div class="box"><h3>Desktop apps</h3><p>MolSketch and StickerLab as Windows <b>.exe</b>, Mac <b>.dmg</b> and Linux files: <a href="https://github.com/maldamen/molsketch/releases">Releases</a>, or the latest build under <a href="https://github.com/maldamen/molsketch/actions">Actions</a>.</p></div>
-  <div class="box"><h3>Tip: bookmark this page</h3><p>Your drawings are saved in this browser. To move them to another computer, use <i>File → Save</i> in MolSketch or <i>Save project</i> in StickerLab.</p></div>
-  <div class="box"><h3>Source</h3><p>Code, build scripts and instructions are at <a href="https://github.com/maldamen/molsketch">github.com/maldamen/molsketch</a>.</p></div>
-</section>
-<footer><div class="wrap">© Prof. Dr. Murad A. AlDamen · Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan</div></footer>
+  <section class="cv-more">
+    <a href="https://github.com/maldamen/molsketch/releases" style="--c:#4cc38a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></i><div style="all:unset"><b>Desktop apps</b><span>Windows .exe, Mac .dmg and Linux versions are on the Releases page.</span></div></a>
+    <div style="--c:#f59a5b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><div style="all:unset"><b>Bookmark this page</b><span>Your work is saved in this browser. To move it to another computer, use File → Save in MolSketch or Save project in StickerLab.</span></div></div>
+    <a href="https://github.com/maldamen/molsketch" style="--c:#f472b6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></i><div style="all:unset"><b>Source on GitHub</b><span>github.com/maldamen/molsketch</span></div></a>
+  </section>
+  <footer class="cv-credit"><b>Prof. Dr. Murad A. AlDamen</b><span>Department of Chemistry, School of Science, The University of Jordan, Amman, Jordan</span></footer>
+</div>
 </body>
 </html>

@@ -3,5 +3,7 @@ usage: python3 portable/make_portal.py <molsketch-link> <stickerlab-link> <compa
 import sys, pathlib
 ms, sl, ed, out = sys.argv[1:5]
 t = (pathlib.Path(__file__).parent / 'portal.template.html').read_text(encoding='utf-8')
-t = t.replace('{MS}', ms).replace('{SL}', sl).replace(' {SLHIDE}', ' hidden' if ed == 'compact' else '')
+t = t.replace('{MS}', ms).replace('{SL}', sl)
+for k in (' {SLHIDE}', ' {SLHIDE_AMP}'):
+    t = t.replace(k, ' hidden' if ed == 'compact' else '')
 pathlib.Path(out).write_text(t, encoding='utf-8')
