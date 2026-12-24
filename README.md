@@ -44,11 +44,11 @@ For a permanent download page, go to *Releases → Draft a new release* and crea
 
 Double-click **`BUILD_WINDOWS.bat`**. **You don't need to install Node.js.** If it's missing, the script downloads a private portable copy into `.tools` (about 30 MB) and uses it only for this build. The finished `.exe` files are in `dist`.
 
-## Route D — as a website (GitHub Pages)
+## Route D — the website
 
-Go to **Settings → Pages → Source** and choose **GitHub Actions**, then run **Actions → Publish web version**. The site will be at:
-- Start page: `https://maldamen.github.io/molsketch/`
-- each app at `…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/`, `…/plot-studio/` and `…/stickerlab/`
+The site is live at **https://maldamen.github.io/molsketch/**, with the start page and every app under it (`…/molsketch/`, `…/cif-studio/`, `…/molecule-studio/`, `…/figuring-crystal-studio/`, `…/plot-studio/`, `…/stickerlab/`).
+
+It updates by itself: any change to `apps/` or `portable/` rebuilds it and pushes it to the `gh-pages` branch. To refresh it by hand, run **Actions → Publish web version**.
 
 ---
 
