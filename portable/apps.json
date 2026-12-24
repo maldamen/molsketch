@@ -14,8 +14,8 @@
   "name": "Figuring Crystal Studio",
   "c": "#4cc38a",
   "c2": "#7cc4ff",
-  "url": "https://claude.ai/artifact/UjHV7vHWTKm1CYMCTJSQ2U",
-  "desc": "Publication-ready crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing and symmetry, plus powder XRD, morphology and POV-Ray.",
+  "url": "https://maldamen.github.io/molsketch/figuring-crystal-studio/",
+  "desc": "Beautiful crystal structures from CIF, SHELX, MOL, PDB or ChemDraw files: CrystalMaker-style models, Mercury-grade packing, H-bonds, π···π, voids and powder XRD, 54 creative themes and a graphical-abstract composer.",
   "icon": "<path d=\"M12 2l9 5v10l-9 5-9-5V7z\"/><path d=\"M3 7l9 5 9-5M12 12v10\"/>"
  },
  {

@@ -7,7 +7,7 @@ Six chemistry and data apps that run in the browser. Each one is a single HTML f
 | App | What it does |
 |---|---|
 | **MolSketch** | Chemical drawing: structures, reactions, apparatus, Schlenk line, 3D, spectra, orbitals and MO diagrams. Includes a simple sticker tool with 10,000 stickers in 13 languages. |
-| **Figuring Crystal Studio** | Publication crystal-structure figures from a CIF, in the style of Mercury and CrystalMaker: ellipsoids, polyhedra, interactions, packing, symmetry elements, powder XRD, morphology and POV-Ray. |
+| **Figuring Crystal Studio** | Beautiful crystal structures from CIF, SHELX, MOL, PDB or ChemDraw files, with CrystalMaker-style models and Mercury-grade tools: packing, contacts, H-bonds, π···π, planes, hkl, voids and powder XRD. It also has 54 creative themes and a graphical-abstract composer.
 | **Molecule Studio** | Cinematic 3D molecules from XYZ, CIF, PDB, MOL or cube files, with a model builder, styles, themes, a morpher, analysis and showcase movies. |
 | **Molecular Studio** | A simple, quick tool: turns a picture of a structure, a name or a SMILES into a model with its properties, in 2D and 3D. |
 | **Plot Studio** | Origin-style data analysis and graphing in seven linked parts: Sheets, Lab fitting, Notebook, Studio figures, Math, a calculator and the Classic view, all working on one shared project. It opens Origin `.opj`/`.opju`, Excel, CSV, HDF5, netCDF and FITS files. |
