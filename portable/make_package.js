@@ -32,7 +32,7 @@ const card = a => `
     <a class="cv-app" href="${esc(link(a))}" style="--c:${a.c};--c2:${a.c2}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${a.icon}</svg></i><b>${esc(a.name)}</b><span>${esc(a.desc)}</span><span class="cv-btn">Enter ${esc(a.name)} →</span></a>`;
 const many = apps.length > 1;
 let page = fs.readFileSync(path.join(__dirname, 'portal.template.html'), 'utf8')
-  .replace('{TITLE}', many ? 'MolSketch Chemistry Suite' : 'MolSketch')
+  .replace('{TITLE}', 'JOMolStudio')
   .replace('{AMP}', many ? `Chemistry Suite · ${apps.length} apps` : '')
   .replace('{SUB}', many
     ? 'Draw structures, make crystal-structure figures, render molecules in 3D and turn chemistry into stickers. Every app runs in the browser.'
